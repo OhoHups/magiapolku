@@ -1520,6 +1520,10 @@ summary {
 }
 
 @media (max-width: 600px) {
+  :root {
+    font-size: 88%;
+  }
+
   .app {
     padding: 20px 12px 40px;
   }
