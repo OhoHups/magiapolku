@@ -31,12 +31,15 @@ function OtherPage() {
   return (
     <article className="about-page">
       <header className="about-intro-copy">
-        <h2>Mitä kulisseissa rakentuu?</h2>
+        <h2>No mitä muuta?</h2>
         <p className="about-lead">
-          Minulla on paljon muitakin asioita kuin Tarotit tai Lenormandit, joihin tarvitsen digitaalisia lunttilappuja. Ja jos nyt rehellisiä ollaan niin eihän tässä ole vasta kuin raapaistu pintaa noistakaan. Haluan kuitenkin tehdä asiat harkiten, käyttäjää ajatellen ja hauskuutta unohtamatta. Se
-          vie aikaa.
-
-          Lukkojen takana tapahtuu aina jotain pientä ja kun kaikki on valmista, kerron siitä instagramissa (@spellroot).
+          Eihän tässä ole vasta kuin raapaistu pintaa sivuston aihepiireistä ja
+          kaikenlaista kirjattavaa ja kerrottavaa olisi muutenkin vaikka kuinka
+          paljon. Haluan kuitenkin tehdä asiat harkiten ja hauskuutta
+          unohtamatta. Se vie valitettavasti aikaa.
+          <br />
+          <br />
+          Taustalla, lukkojen takana tapahtuu aina jotain pientä ja sitten kun jotain suurempaa tapahtuu, kerron siitä kyllä instagramissa (@spellroot).
         </p>
       </header>
 

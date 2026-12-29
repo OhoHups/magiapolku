@@ -13,7 +13,7 @@ function DailyCardPage() {
 
   return (
     <section className="daily-card-page">
-      <p className="eyebrow">Pysähdy hetkeksi ja katso, mitä päivä tuo</p>
+      <p className="eyebrow">Pisara maagisuutta päivääsi</p>
       <button className="register-button" type="button" onClick={drawCard}>
         {card ? "Nosta uusi kortti" : "Nosta päivän kortti"}
       </button>
