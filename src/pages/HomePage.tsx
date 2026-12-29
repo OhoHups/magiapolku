@@ -87,6 +87,44 @@ function HomePage() {
         </article>
       </section>
 
+      <details className="card-meaning-index">
+        <summary>Korttien merkitykset tekstinä</summary>
+        <div className="card-meaning-list">
+          {tarotCards.map((card) => (
+            <article className="card-meaning-entry" key={card.name}>
+              <h3>{card.name}</h3>
+              <h4>Oikein päin</h4>
+              <p>{card.meaning}</p>
+              {card.longMeaning && <p>{card.longMeaning}</p>}
+              <ul>
+                <li>
+                  <strong>Rakkaus:</strong> {card.loveMeaning}
+                </li>
+                <li>
+                  <strong>Työ:</strong> {card.workMeaning}
+                </li>
+                <li>
+                  <strong>Raha:</strong> {card.moneyMeaning}
+                </li>
+              </ul>
+              <h4>Käänteinen</h4>
+              <p>{card.reversedMeaning}</p>
+              <ul>
+                <li>
+                  <strong>Rakkaus:</strong> {card.reversedLoveMeaning}
+                </li>
+                <li>
+                  <strong>Työ:</strong> {card.reversedWorkMeaning}
+                </li>
+                <li>
+                  <strong>Raha:</strong> {card.reversedMoneyMeaning}
+                </li>
+              </ul>
+            </article>
+          ))}
+        </div>
+      </details>
+
       {selectedCard && (
         <div className="overlay" onClick={closeCard}>
           <article

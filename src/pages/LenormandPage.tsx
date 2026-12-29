@@ -28,6 +28,19 @@ function LenormandPage() {
         </article>
       </section>
 
+      <details className="card-meaning-index">
+        <summary>Lenormand-korttien merkitykset tekstinä</summary>
+        <div className="card-meaning-list">
+          {lenormandCards.map((card) => (
+            <article className="card-meaning-entry" key={card.name}>
+              <h3>{card.name}</h3>
+              <p>{card.meaning}</p>
+              {card.longMeaning && <p>{card.longMeaning}</p>}
+            </article>
+          ))}
+        </div>
+      </details>
+
       {selectedCard && (
         <div className="overlay" onClick={() => setSelectedCard(null)}>
           <article

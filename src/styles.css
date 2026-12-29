@@ -1451,9 +1451,78 @@ h1 {
   line-height: 1.7;
 }
 
+.card-meaning-index {
+  max-width: 1100px;
+  margin: 0 auto 48px;
+  border: 1px solid #765889;
+  border-radius: 16px;
+  background: #20152d;
+  text-align: left;
+}
+
+.card-meaning-index > summary {
+  padding: 18px 24px;
+  color: #f0c978;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.card-meaning-index[open] > summary {
+  border-bottom: 1px solid #765889;
+}
+
+.card-meaning-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 20px;
+}
+
+.card-meaning-entry {
+  padding: 16px;
+  border: 1px solid #765889;
+  border-radius: 12px;
+  background: #100d1c;
+}
+
+.card-meaning-entry h3 {
+  margin: 0 0 12px;
+  color: #f0c978;
+}
+
+.card-meaning-entry h4 {
+  margin: 16px 0 6px;
+  color: #d7a85e;
+}
+
+.card-meaning-entry p,
+.card-meaning-entry li {
+  color: #d8cadd;
+  line-height: 1.65;
+}
+
+.card-meaning-entry p {
+  margin: 8px 0;
+}
+
+.card-meaning-entry ul {
+  margin: 8px 0;
+  padding-left: 22px;
+}
+
 @media (max-width: 600px) {
   .tarot-section {
     grid-template-columns: 1fr;
+  }
+
+  .card-meaning-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .card-meaning-index > summary {
+    padding: 16px;
   }
 
   .tarot-section img {
