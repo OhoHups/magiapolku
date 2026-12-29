@@ -1,9 +1,16 @@
+import { sitePath } from "../utils/sitePaths";
+
 type SpreadPosition = {
   number: number;
   title: string;
   meaning: string;
   row?: number;
   column?: number;
+};
+
+type SpreadImage = {
+  src: string;
+  alt: string;
 };
 
 type TarotSpread = {
@@ -14,6 +21,7 @@ type TarotSpread = {
   guidance: string;
   positions: SpreadPosition[];
   layout: "single" | "three" | "celtic";
+  image?: SpreadImage;
 };
 
 const spreads: TarotSpread[] = [
@@ -24,7 +32,11 @@ const spreads: TarotSpread[] = [
     introduction:
       "Yksinkertainen tapa pysähtyä yhden kysymyksen, päivän teeman tai oman ajatuksen äärelle.",
     guidance:
-      "Muotoile kysymys avoimeksi ja nosta yksi kortti. Pohdi ensin, mitä huomaat kuvassa ja miten merkitys liittyy omaan tilanteeseesi.",
+      "Muotoile kysymys avoimeksi ja nosta yksi kortti. Pohdi ensin, mitä huomaat kuvassa ja miten merkitys liittyy omaan tilanteeseesi. Jos tilanne jää epäselväksi, voit nostaa uusia kortteja vastauksena kortista nouseviin kysymyksiisi. ",
+    image: {
+      src: "/img/one-card.png",
+      alt: "Yhden kortin pöytä, pöydällä on yksi kortti.",
+    },
     layout: "single",
     positions: [
       {
@@ -41,23 +53,27 @@ const spreads: TarotSpread[] = [
     introduction:
       "Suosittu pöytä tilanteen kehityksen tarkasteluun. Tulevaisuuden kortti kuvaa nykyisillä tiedoilla näkyvää mahdollista suuntaa, ei muuttumatonta kohtaloa.",
     guidance:
-      "Nosta kolme korttia vasemmalta oikealle. Tarkastele ensin jokaista paikkaa erikseen ja sitten sitä, miten kortit muodostavat yhteisen tarinan.",
+      "Nosta kolme korttia vasemmalta oikealle. Tarkastele ensin jokaista paikkaa erikseen ja sitten sitä, miten kortit muodostavat tarinan. Tarvittaessa voit nostaa lisäkortteja tarkentamaan korttien viestiä.",
+    image: {
+      src: "/img/past-present-future.png",
+      alt: "Kolmen kortin asettelu: menneisyys, nykyhetki ja tulevaisuus",
+    },
     layout: "three",
     positions: [
       {
         number: 1,
         title: "Mennyt",
-        meaning: "Mikä aiempi tapahtuma tai kokemus vaikuttaa tilanteeseen?",
+        meaning: "Asia, joka vaikuttaa menneisyyden kautta nykyhetkeen.",
       },
       {
         number: 2,
         title: "Nykyhetki",
-        meaning: "Missä tilanteessa olet nyt ja mikä kaipaa huomiota?",
+        meaning: "Nykyhetki ja siinä huomiota vaativa asia.",
       },
       {
         number: 3,
-        title: "Mahdollinen suunta",
-        meaning: "Mihin tilanne voi kehittyä, jos nykyinen suunta jatkuu?",
+        title: "Tulevaisuus",
+        meaning: "Tulevaisuus, jota kohti nykyisillä toimilla ollaan matkalla.",
       },
     ],
   },
@@ -66,78 +82,82 @@ const spreads: TarotSpread[] = [
     title: "Kelttiläinen risti",
     cardCount: 10,
     introduction:
-      "Laajempi pöytä monipuolisen tilanteen tutkimiseen. Paikkojen merkitykset vaihtelevat hieman perinteestä toiseen; tässä on yksi yleinen tulkintatapa.",
+      "Perinteinen pöytä laajemman tilannekuvan muodostamiseen. Paikkojen merkitykset vaihtelevat hieman perinteestä toiseen; tässä on yksi yleinen tulkintatapa.",
     guidance:
-      "Aseta ensin kuusi korttia ristin muotoon ja loput neljä oikealle pystysuoraksi riviksi. Etene rauhassa: kymmenen kortin pöydässä kokonaisuus ja korttien väliset suhteet ovat yksittäisiä avainsanoja tärkeämpiä.",
+      "Aseta ensin kuusi korttia ristin muotoon ja loput neljä oikealle pystysuoraksi riviksi. Etene rauhassa: kymmenen kortin pöydässä kokonaisuus ja korttien väliset suhteet ovat yksittäisiä avainsanoja tärkeämpiä. Onko pöydässä paljon tietyn tyyppisiä kortteja, hoviväkeä tai vaikka kuppeja - mitä se tarkoittaa?",
+    image: {
+      src: "/img/celtic-cross.png",
+      alt: "Kelttiläisen ristin kymmenen korttipaikkaa ja niiden merkitykset",
+    },
     layout: "celtic",
     positions: [
       {
         number: 1,
-        title: "Tilanne",
+        title: "Nykyhetki",
         meaning: "Kysymyksen ydin ja tämänhetkinen tilanne.",
         row: 2,
         column: 2,
       },
       {
         number: 2,
-        title: "Haaste",
+        title: "Haasteet ja esteet",
         meaning: "Mikä risteää tilanteen kanssa tai tekee siitä haastavan?",
         row: 2,
         column: 2,
       },
       {
         number: 3,
-        title: "Perusta",
-        meaning: "Tilanteen taustalla vaikuttava pohja tai syvempi syy.",
+        title: "Menneisyys",
+        meaning: "Menneet tapahtumat, jotka vaikuttavat tilanteeseen.",
         row: 3,
         column: 2,
       },
       {
         number: 4,
-        title: "Lähimenneisyys",
-        meaning: "Äskettäin vaikuttanut tapahtuma tai vaihe.",
+        title: "Lähitulevaisuus",
+        meaning: "Mitä tapahtuu seuraavaksi jos et tee muutoksia?",
         row: 2,
         column: 1,
       },
       {
         number: 5,
-        title: "Tietoinen tavoite",
-        meaning: "Mitä tavoittelet tai pidät tällä hetkellä mielessäsi?",
+        title: "Mitä jo tiedostat",
+        meaning: "Minkä vaikutuksen olet jo ymmärtänyt ja tiedät?",
         row: 1,
         column: 2,
       },
       {
         number: 6,
-        title: "Lähitulevaisuus",
-        meaning: "Mikä voi olla seuraava kehitysvaihe nykyisellä suunnalla?",
+        title: "Mitä et vielä tiedosta",
+        meaning: "Mitä on vaikea myöntää, tunnistaa tai huomata?",
         row: 2,
         column: 3,
       },
       {
         number: 7,
-        title: "Oma näkökulma",
-        meaning: "Miten itse suhtaudut tilanteeseen ja toimit siinä?",
+        title: "Neuvo",
+        meaning: "Mikä näkökulma tai toimintatapa voisi auttaa?",
         row: 4,
         column: 4,
       },
       {
         number: 8,
-        title: "Ympäristö",
+        title: "Ulkopuoliset vaikutukset",
         meaning: "Miten muut ihmiset tai olosuhteet vaikuttavat tilanteeseen?",
         row: 3,
         column: 4,
       },
       {
         number: 9,
-        title: "Toiveet ja pelot",
-        meaning: "Mitä toivot tai pelkäät tilanteen suhteen?",
+        title: "Toiveet / uhkat",
+        meaning: "Mitä pelkää tai toivot - nämä voivat joskus olla sama asia!",
         row: 2,
         column: 4,
       },
       {
         number: 10,
-        title: "Mahdollinen lopputulos",
-        meaning: "Mihin tilanne voi johtaa, jos nykyinen suunta jatkuu?",
+        title: "Lopputulos",
+        meaning: "Koko pöytä tiivistyy tähän korttiin. Jos lopputulos ei miellytä, mieti mitä voit tehdä toisin.",
         row: 1,
         column: 4,
       },
@@ -176,17 +196,33 @@ function SpreadLayout({ spread }: { spread: TarotSpread }) {
   );
 }
 
+function SpreadIllustration({ spread }: { spread: TarotSpread }) {
+  if (!spread.image) {
+    return <SpreadLayout spread={spread} />;
+  }
+
+  return (
+    <figure className={`spread-illustration ${spread.layout}`}>
+      <img src={sitePath(spread.image.src)} alt={spread.image.alt} />
+    </figure>
+  );
+}
+
 function TarotSpreadsPage() {
   return (
-    <main className="spreads-page">
-      <p className="spreads-intro">
-        Tarotpöytä eli levitys kertoo, mitä kukin nostettu kortti käsittelee.
-        Valitse pöytä kysymyksen laajuuden mukaan: yksi kortti antaa
-        aloituspisteen, laajempi pöytä auttaa tarkastelemaan useita näkökulmia.
-      </p>
+    <article className="about-page spreads-page">
+      <header className="about-intro-copy">
+        <h2>Tarotpöydät käytännössä</h2>
+        <p className="about-lead">
+          Tarotpöytiä, eli tapoja levittää kortit pöydälle, on paljon. Tässä on esiteltynä muutama klassinen tapa, joilla voit harjoitella tulkintaa. Kun taitoa karttuu, alat varmasti tehdä omia pöytiäsi ja se on suositeltavaakin.
+          Valitse pöytä kysymyksen laajuuden mukaan: yksi kortti antaa
+          aloituspisteen, laajempi pöytä auttaa tarkastelemaan useita
+          näkökulmia.
+        </p>
+      </header>
 
       {spreads.map((spread) => (
-        <article className="spread-guide" id={spread.id} key={spread.id}>
+        <section className="spread-guide" id={spread.id} key={spread.id}>
           <div className="spread-guide-heading">
             <div>
               <p className="eyebrow">{spread.cardCount} korttia</p>
@@ -195,7 +231,7 @@ function TarotSpreadsPage() {
             <p className="spread-description">{spread.introduction}</p>
           </div>
 
-          <SpreadLayout spread={spread} />
+          <SpreadIllustration spread={spread} />
 
           <p className="spread-guidance">{spread.guidance}</p>
 
@@ -210,14 +246,14 @@ function TarotSpreadsPage() {
               </li>
             ))}
           </ol>
-        </article>
+        </section>
       ))}
 
       <p className="spread-note">
         Korttien tulkinta on aina sidoksissa kysymykseen ja ympäröiviin
         kortteihin. Käytä pöytien paikkoja tukena, älä sääntökirjana.
       </p>
-    </main>
+    </article>
   );
 }
 

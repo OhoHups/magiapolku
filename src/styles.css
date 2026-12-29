@@ -139,6 +139,140 @@ body {
   font-weight: bold;
 }
 
+.spread-guide-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.spread-guide-heading h2 {
+  margin: 0;
+  color: #f7e8c8;
+}
+
+.spread-guide-heading .eyebrow {
+  margin: 0 0 8px;
+}
+
+.spread-description {
+  margin: 0;
+  color: #d8cadd;
+}
+
+.spread-illustration {
+  margin: 24px 0;
+  padding: 8px;
+  border: 1px solid #765889;
+  border-radius: 12px;
+  background: #100d1c;
+}
+
+.spread-illustration.single {
+  width: min(100%, 250px);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.spread-illustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.spread-guidance {
+  margin: 20px 0;
+  padding: 14px 16px;
+  border-left: 3px solid #d7a85e;
+  background: #100d1c;
+  color: #d8cadd;
+  line-height: 1.7;
+}
+
+.spread-layout {
+  display: grid;
+  justify-content: center;
+  margin: 24px auto;
+}
+
+.spread-layout.single {
+  grid-template-columns: minmax(130px, 180px);
+}
+
+.spread-position {
+  display: grid;
+  min-height: 230px;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  padding: 20px;
+  border: 2px solid #d7a85e;
+  border-radius: 14px;
+  background: #176c55;
+  color: #f7e8c8;
+  text-align: center;
+}
+
+.spread-card-number,
+.spread-list-number {
+  display: grid;
+  width: 42px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #d7a85e;
+  color: #fff4d6;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.spread-card-label {
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.spread-position-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spread-position-list li {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid #765889;
+  border-radius: 10px;
+  background: #100d1c;
+}
+
+.spread-position-list h3 {
+  margin: 0 0 6px;
+  color: #d7a85e;
+  text-align: left;
+  text-shadow: none;
+}
+
+.spread-position-list p {
+  margin: 0;
+  color: #d8cadd;
+  line-height: 1.6;
+}
+
+.spread-note {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid #765889;
+  color: #d8cadd;
+  font-style: italic;
+}
+
 .unlock-puzzle {
   display: flex;
   align-items: center;
@@ -1449,7 +1583,6 @@ summary {
 
 @media (max-width: 600px) {
   .spreads-page {
-    gap: 20px;
     margin: 24px auto;
   }
 
@@ -1458,12 +1591,12 @@ summary {
     gap: 8px;
   }
 
-  .spread-description {
-    margin: 4px 0;
+  .spread-illustration {
+    margin: 20px 0;
+    padding: 4px;
   }
 
   .spread-layout {
-    gap: 8px;
     margin: 22px auto;
   }
 
@@ -1471,38 +1604,9 @@ summary {
     grid-template-columns: 110px;
   }
 
-  .spread-layout.three {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-  }
-
-  .spread-position,
-  .three .spread-position {
-    min-height: 112px;
-    padding: 8px 4px;
-  }
-
-  .spread-card-label {
-    font-size: 0.72rem;
-  }
-
-  .spread-layout.celtic {
-    grid-template-rows: repeat(4, minmax(82px, 110px));
-    gap: 5px;
-  }
-
-  .celtic .spread-position {
-    min-height: 0;
-    padding: 4px 2px;
-  }
-
-  .celtic .spread-card-label {
-    font-size: 0.6rem;
-  }
-
-  .celtic .spread-position.is-crossing {
-    min-height: 94px;
-    padding: 4px 2px;
+  .spread-position {
+    min-height: 180px;
+    padding: 14px;
   }
 
   .spread-position-list {
