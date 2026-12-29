@@ -11,8 +11,9 @@ function AboutPage() {
           <h2>Magiapolku</h2>
           <p className="about-lead">
             Magiapolun sisältö kasvaa oppimiseni ja
-            kiinnostukseni tahtiin. Koska netti on jo pullollaan WikiPedioita, haluan tehdä tästä sivustosta vähän erilaisen.
-            Mukana on myös pelejä ja harjoituksia, ehkä vähän taikaakin. Toivottavasti onnistun yllättämään
+            kiinnostukseni tahtiin. Olen välillä laiska lukemaan, joten
+            sivustolla on tiedon lisäksi pelillistettyjä harjoituksia ja ehkä
+            vähän (digitaalista?) taikaakin. Toivottavasti onnistun yllättämään
             sinut iloisesti ja tulet toistekin.
           </p>
         </div>
@@ -60,7 +61,7 @@ function AboutPage() {
         <h2>Ollaanko kavereita?</h2>
         <p>
           Lupaan tuoda kola-juomia, mystiikkaa ja paljon
-          jälkiviisautta. Löydät minut Instagramista nimellä <a href="https://www.instagram.com/spellroot/">@spellroot</a>. Saa laittaa viestiä jos löydät virheen tai haluat antaa palautetta sivustosta. Ajatukseni on jatkaa sen kehittämistä.
+          jälkiviisautta. Löydät minut Instagramista nimellä <a href="https://www.instagram.com/spellroot/">@spellroot</a>. Laita viestiä jos löydät virheen tai haluat antaa palautetta sivustosta. Ajatukseni on jatkaa sen kehittämistä.
         </p>
       </section>
     </article>

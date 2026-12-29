@@ -33,13 +33,10 @@ function OtherPage() {
       <header className="about-intro-copy">
         <h2>Mitä kulisseissa rakentuu?</h2>
         <p className="about-lead">
-          Minulla on paljon asioita, joihin tarvitsen lunttilappuja. Ainakin
-          yrttien ominaisuudet, viikonpäivien ja planeettojen merkitykset
-          noituudessa ja vaikka mitä. Haluan kuitenkin tehdä asiat myös kunnolla
-          ja käyttäjää ajatellen. Ja jos mahdollista, niin myös hauskasti. Se
+          Minulla on paljon muitakin asioita kuin Tarotit tai Lenormandit, joihin tarvitsen digitaalisia lunttilappuja. Ja jos nyt rehellisiä ollaan niin eihän tässä ole vasta kuin raapaistu pintaa noistakaan. Haluan kuitenkin tehdä asiat harkiten, käyttäjää ajatellen ja hauskuutta unohtamatta. Se
           vie aikaa.
 
-          Lukkojen takana toki tapahtuu jo ja kun kaikki on valmista, kerron siitä instagramissa (@spellroot).
+          Lukkojen takana tapahtuu aina jotain pientä ja kun kaikki on valmista, kerron siitä instagramissa (@spellroot).
         </p>
       </header>
 

@@ -63,7 +63,7 @@ function App() {
           : isOtherPage
             ? "Muut"
           : isWitchGamePage
-            ? "Noidan puoti"
+            ? "Noidan Puoti"
             : isTarotSpreadsPage
               ? "Tarotpöydät"
         : "Tarot";
@@ -173,6 +173,13 @@ function App() {
             yhdistelmistä, ketjuista ja intuitiosta, mutta jostain on
             aloitettava. Muista myös tarkistaa ettei Kettu olekin Koira huonolla
             valaistuksella. Krhm.
+          </p>
+        )}
+        {isWitchGamePage && (
+          <p className="page-intro">
+            Oho! Mihinkään et varmasti koskenut, mutta humpsahdit silti Noidan
+            Puotiin? No ei se mitään, apuasi tarvitaan. Asiakkailla on
+            kaikenlaisia pikku haasteita ja sinulla on ehkä taito auttaa...
           </p>
         )}
       </header>

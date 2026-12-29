@@ -192,15 +192,6 @@ body {
   outline-offset: 4px;
 }
 
-.witch-game-disclaimer {
-  max-width: 900px;
-  margin: 32px auto -20px;
-  color: #d8cadd;
-  font-size: 0.9rem;
-  font-style: italic;
-  text-align: center;
-}
-
 .witch-game {
   --pixel-ink: #211c35;
   --pixel-panel: #322743;
@@ -213,30 +204,14 @@ body {
   background: #20152d;
   box-shadow: 8px 8px 0 #08051099, inset 0 0 0 4px #765889;
   color: var(--pixel-text);
-  font-family: "Courier New", monospace;
   text-align: left;
   image-rendering: pixelated;
-}
-
-.witch-game-topline {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 4px 4px 14px;
-  color: #f0c978;
-  font-size: clamp(0.65rem, 2vw, 0.85rem);
-  font-weight: bold;
-  letter-spacing: 0.08em;
-}
-
-.witch-game-level {
-  color: #c9bad0;
-  text-align: right;
 }
 
 .witch-shop-scene {
   display: block;
   width: 100%;
+  height: auto;
   border: 4px solid #765889;
   background: #25243d;
   image-rendering: pixelated;
@@ -245,7 +220,7 @@ body {
 .customer-request {
   position: relative;
   max-width: 680px;
-  margin: -1px auto 0;
+  margin: 4px auto 0;
   padding: 16px 20px;
   border: 3px solid #f7e8c8;
   background: #f7e8c8;
@@ -292,34 +267,47 @@ body {
 .witch-game-instructions p {
   margin: 7px 0 0;
   color: #d8cadd;
-  font-family: Georgia, serif;
   font-size: 0.95rem;
 }
 
 .ingredient-shelf {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .ingredient-option {
   position: relative;
   display: grid;
   min-width: 0;
-  min-height: 116px;
-  grid-template-rows: 58px auto;
+  min-height: 96px;
+  grid-template-rows: 44px auto;
   justify-items: center;
   align-items: center;
-  gap: 6px;
-  padding: 10px 8px 14px;
+  gap: 4px;
+  padding: 8px 6px 12px;
   border: 3px solid #765889;
   background: var(--pixel-panel);
   box-shadow: 3px 3px 0 #08051077;
   color: var(--pixel-text);
-  font: bold 0.78rem/1.3 "Courier New", monospace;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: bold;
+  line-height: 1.25;
   text-align: center;
   cursor: pointer;
   transition: transform 100ms steps(2), background-color 100ms steps(2);
+}
+
+.ingredient-option.has-meaning {
+  min-height: 118px;
+  grid-template-rows: 40px auto auto;
+}
+
+.ingredient-meaning {
+  color: #d8cadd;
+  font-size: 0.62rem;
+  line-height: 1.2;
 }
 
 .ingredient-option:hover:not(:disabled) {
@@ -333,6 +321,40 @@ body {
   box-shadow: 3px 3px 0 #d7a85e;
 }
 
+.ingredient-option.is-answer-hint {
+  border-style: dashed;
+  border-color: #f0c978;
+  animation: answer-hint-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes answer-hint-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ingredient-option.is-answer-hint {
+    animation: none;
+  }
+}
+
+.ingredient-option.is-correct {
+  border-color: #a9d89b;
+  background: #314436;
+  box-shadow: 3px 3px 0 #647b54;
+}
+
+.ingredient-option.is-wrong {
+  border-color: #f19a8f;
+  background: #4b303c;
+  box-shadow: 3px 3px 0 #a8565d;
+}
+
 .ingredient-option:disabled {
   cursor: default;
   opacity: 0.7;
@@ -340,16 +362,16 @@ body {
 
 .ingredient-icon {
   display: grid;
-  width: 54px;
-  height: 54px;
+  width: 42px;
+  height: 42px;
   place-items: center;
   background: #211c35;
 }
 
 .ingredient-icon svg {
   display: block;
-  width: 48px;
-  height: 48px;
+  width: 38px;
+  height: 38px;
 }
 
 .ingredient-check {
@@ -358,6 +380,20 @@ body {
   right: 5px;
   color: #f0c978;
   font-size: 1rem;
+}
+
+.witch-game-review {
+  margin-top: 14px;
+  padding: 8px 10px;
+  border-top: 1px dashed #765889;
+  border-bottom: 1px dashed #765889;
+  color: #d8cadd;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.witch-game-review p {
+  margin: 4px 0;
 }
 
 .witch-game-footer {
@@ -373,16 +409,7 @@ body {
 .witch-game-feedback {
   margin: 0;
   color: #d8cadd;
-  font-family: Georgia, serif;
   line-height: 1.5;
-}
-
-.witch-game-feedback.success {
-  color: #a9d89b;
-}
-
-.witch-game-feedback.incorrect {
-  color: #f19a8f;
 }
 
 .pixel-button {
@@ -393,9 +420,16 @@ body {
   background: #765889;
   box-shadow: 4px 4px 0 #08051099;
   color: #fff4d6;
-  font: bold 0.8rem "Courier New", monospace;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: bold;
   letter-spacing: 0.06em;
   cursor: pointer;
+}
+
+.next-customer-remaining {
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
 }
 
 .pixel-button:hover:not(:disabled) {
@@ -730,6 +764,53 @@ h1 {
 
 .card-detail > img.is-reversed {
   transform: rotate(180deg);
+}
+
+.game-end-detail {
+  align-items: center;
+}
+
+.game-end-detail > img {
+  max-height: min(58vh, 480px);
+  padding: 8px;
+  border: 1px solid #d7a85e;
+  border-radius: 12px;
+  background: #f7e8c8;
+  box-shadow: 6px 6px 0 #100d1c88;
+  transform: rotate(1deg);
+  object-fit: contain;
+}
+
+.game-end-copy .eyebrow {
+  margin-top: 0;
+}
+
+.game-end-copy h2 {
+  margin: 8px 0 16px;
+  color: #f0c978;
+}
+
+.game-end-copy > p:not(.eyebrow) {
+  color: #d8cadd;
+  line-height: 1.7;
+}
+
+.game-end-attempts {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #765889;
+  font-size: 1.1rem;
+}
+
+.game-end-attempts strong {
+  color: #f0c978;
+}
+
+.game-end-restart {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  margin-top: 12px;
 }
 
 .card-flip-button {
@@ -1285,6 +1366,12 @@ summary {
     object-fit: contain;
   }
 
+  .game-end-detail > img {
+    max-width: min(100%, 220px);
+    max-height: 30vh;
+    justify-self: center;
+  }
+
   .card-detail h2 {
     margin: 8px 36px 8px 0;
     font-size: 1.5rem;
@@ -1299,10 +1386,6 @@ summary {
 }
 
 @media (max-width: 600px) {
-  .witch-game-disclaimer {
-    margin: 24px auto -12px;
-  }
-
   .witch-game {
     margin: 24px auto;
     padding: 10px;
@@ -1310,13 +1393,11 @@ summary {
     box-shadow: 4px 4px 0 #08051099, inset 0 0 0 3px #765889;
   }
 
-  .witch-game-topline {
-    align-items: flex-start;
-    font-size: 0.6rem;
-  }
-
   .witch-shop-scene {
+    height: clamp(210px, 60vw, 270px);
     border-width: 3px;
+    object-fit: cover;
+    object-position: right bottom;
   }
 
   .customer-request {
@@ -1331,19 +1412,28 @@ summary {
 
   .ingredient-option {
     min-height: 104px;
-    grid-template-rows: 52px auto;
+    grid-template-rows: 44px auto;
     padding: 8px 5px 12px;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
+  }
+
+  .ingredient-option.has-meaning {
+    min-height: 118px;
+    grid-template-rows: 40px auto auto;
+  }
+
+  .ingredient-meaning {
+    font-size: 0.58rem;
   }
 
   .ingredient-icon {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
   }
 
   .ingredient-icon svg {
-    width: 44px;
-    height: 44px;
+    width: 36px;
+    height: 36px;
   }
 
   .witch-game-footer {
