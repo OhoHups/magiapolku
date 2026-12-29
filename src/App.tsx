@@ -4,6 +4,7 @@ import DailyCardPage from "./pages/DailyCardPage";
 import HomePage from "./pages/HomePage";
 import LenormandPage from "./pages/LenormandPage";
 import LenormandPracticePage from "./pages/LenormandPracticePage";
+import MarseilleTarotPage from "./pages/MarseilleTarotPage";
 import OtherPage from "./pages/OtherPage";
 import PracticePage from "./pages/PracticePage";
 import TarotSpreadsPage from "./pages/TarotSpreadsPage";
@@ -32,6 +33,11 @@ export const pageMetadata: Record<
   "/lenormand": {
     title: "Lenormand | Magiapolku",
     description: "Lenormand-korttien merkitykset ja käyttö.",
+  },
+  "/marseille-tarot": {
+    title: "Marseille-Tarot | Magiapolku",
+    description:
+      "Tutustu Marseille-tarotin numero- ja maaperusteisiin tulkintoihin, kuvien lukemiseen ja helppoihin tarot-pöytiin.",
   },
 };
 
@@ -94,6 +100,7 @@ function App({ initialPath }: { initialPath?: string }) {
   }
 
   const isTarotPage = pathname === "/tarot";
+  const isMarseilleTarotPage = pathname === "/marseille-tarot";
   const isDailyCardPage = pathname === "/daily-card";
   const isPracticePage = pathname === "/practice";
   const isLenormandPage = pathname === "/lenormand";
@@ -104,6 +111,8 @@ function App({ initialPath }: { initialPath?: string }) {
   const isTarotSpreadsPage = pathname === "/tarot-spreads";
   const pageTitle = isTarotPage
     ? "Tarot"
+    : isMarseilleTarotPage
+      ? "Marseille-Tarot"
     : isDailyCardPage
     ? "Päivän kortti"
     : isPracticePage
@@ -162,6 +171,9 @@ function App({ initialPath }: { initialPath?: string }) {
               </a>
               <a href={sitePath("/tarot-spreads")} onClick={closeTarotMenu}>
                 Tarotpöydät
+              </a>
+              <a href={sitePath("/marseille-tarot")} onClick={closeTarotMenu}>
+                Marseille-Tarot
               </a>
               <a className="feature-nav-link" href={sitePath("/daily-card")} onClick={closeTarotMenu}>
                 Päivän kortti
@@ -240,6 +252,8 @@ function App({ initialPath }: { initialPath?: string }) {
         <AboutPage />
       ) : isOtherPage ? (
         <OtherPage />
+      ) : isMarseilleTarotPage ? (
+        <MarseilleTarotPage />
       ) : isTarotPage ? (
         <HomePage />
       ) : isDailyCardPage ? (

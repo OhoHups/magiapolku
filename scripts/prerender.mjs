@@ -12,6 +12,7 @@ const shell = await readFile(indexPath, "utf8");
 const routes = [
   "/",
   "/tarot",
+  "/marseille-tarot",
   "/daily-card",
   "/tarot-spreads",
   "/lenormand",

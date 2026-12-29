@@ -61,6 +61,83 @@ body {
   text-align: center;
 }
 
+.marseille-tarot-page h2,
+.marseille-tarot-page h3 {
+  color: #d7a85e;
+}
+
+.marseille-tarot-page p,
+.marseille-tarot-page li {
+  color: #d8cadd;
+}
+
+.marseille-tarot-page li {
+  line-height: 1.75;
+}
+
+.marseille-tarot-page li + li {
+  margin-top: 0.5em;
+}
+
+.marseille-example-card {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 24px auto 0;
+}
+
+.marseille-example-card img {
+  display: block;
+  width: min(100%, 180px);
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px #0006;
+}
+
+.marseille-example-card figcaption {
+  max-width: 420px;
+  color: #d8cadd;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.marseille-court-example {
+  max-width: 420px;
+  margin: 24px auto;
+}
+
+.marseille-court-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-items: center;
+  gap: 16px;
+}
+
+.marseille-court-pair img {
+  display: block;
+  width: min(100%, 180px);
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px #0006;
+}
+
+.marseille-court-pair p,
+.marseille-court-example figcaption {
+  color: #d8cadd;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.marseille-court-pair p {
+  margin: 8px 0 0;
+}
+
+.marseille-court-example figcaption {
+  margin-top: 12px;
+}
+
 .about-page section {
   margin-top: 32px;
   padding-top: 24px;
