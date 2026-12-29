@@ -11,12 +11,37 @@ import WitchShopGamePage from "./pages/WitchShopGamePage";
 import { sitePath, sitePathname } from "./utils/sitePaths";
 import "./styles.css";
 
-function App() {
+export const pageMetadata: Record<
+  string,
+  { title: string; description: string }
+> = {
+  "/tarot": {
+    title: "Tarot-kortit | Magiapolku",
+    description:
+      "Tarot-korttien merkitykset oikein- ja nurinpäin. Tutustu myös työ-, rakkaus- ja rahatulkintoihin.",
+  },
+  "/daily-card": {
+    title: "Päivän tarot-kortti | Magiapolku",
+    description:
+      "Nosta tarot-pakasta päivän kortti ja lue, mitä se tarkoittaa.",
+  },
+  "/tarot-spreads": {
+    title: "Tarotpöydät | Magiapolku",
+    description: "Kelttiläinen risti ja muut tarotpöydät selityksineen.",
+  },
+  "/lenormand": {
+    title: "Lenormand | Magiapolku",
+    description: "Lenormand-korttien merkitykset ja käyttö.",
+  },
+};
+
+function App({ initialPath }: { initialPath?: string }) {
   const [tarotMenuOpen, setTarotMenuOpen] = useState(false);
   const [lenormandMenuOpen, setLenormandMenuOpen] = useState(false);
   const tarotMenuRef = useRef<HTMLDetailsElement>(null);
   const lenormandMenuRef = useRef<HTMLDetailsElement>(null);
-  const pathname = sitePathname(window.location.pathname);
+  const pathname = sitePathname(initialPath ?? window.location.pathname);
+  const metadata = pageMetadata[pathname];
 
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
@@ -35,6 +60,33 @@ function App() {
       document.removeEventListener("mousedown", handleOutsideClick);
     };
   }, []);
+
+  useEffect(() => {
+    if (!metadata) {
+      return;
+    }
+
+    document.title = metadata.title;
+    const description = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]',
+    );
+    if (description) {
+      description.content = metadata.description;
+    }
+
+    let canonical = document.querySelector<HTMLLinkElement>(
+      'link[rel="canonical"]',
+    );
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
+    canonical.href = new URL(
+      pathname === "/" ? "/" : `${pathname}/`,
+      "https://magiapolku.net",
+    ).href;
+  }, [metadata, pathname]);
 
   function closeTarotMenu() {
     setTarotMenuOpen(false);

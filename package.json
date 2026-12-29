@@ -5,7 +5,7 @@
   "main": "src/main.tsx",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/copy-spa-fallback.mjs",
+    "build": "vite build && node scripts/prerender.mjs",
     "serve": "vite preview"
   },
   "dependencies": {
