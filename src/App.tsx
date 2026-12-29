@@ -71,6 +71,7 @@ function App() {
   return (
     <main className="app">
       <nav className="main-nav" aria-label="Päänavigaatio">
+        <a href={sitePath("/")}>Info</a>
         <div className="nav-menu-group">
           <details
             ref={tarotMenuRef}
