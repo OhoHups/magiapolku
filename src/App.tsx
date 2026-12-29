@@ -37,7 +37,7 @@ export const pageMetadata: Record<
   "/marseille-tarot": {
     title: "Marseille-Tarot | Magiapolku",
     description:
-      "Tutustu Marseille-tarotin numero- ja maaperusteisiin tulkintoihin, kuvien lukemiseen ja helppoihin tarot-pöytiin.",
+      "Marseille-tarotin perusteet. Kortteja luetaan kuin sarjakuvaa.",
   },
 };
 
