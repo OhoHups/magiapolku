@@ -10,10 +10,9 @@ function AboutPage() {
         <div className="about-intro-copy">
           <h2>Magiapolku</h2>
           <p className="about-lead">
-            Magiapolku on kokoelma asioita, joihin tarvitsen välillä muistin
-            virkistystä tai pientä treeniä. Kokonaisuus kasvaa oppimiseni ja
-            kiinnostukseni tahtiin. Koska netti on jo pullollaan tekstiseiniä,
-            mukana on myös pelejä ja harjoituksia. Toivottavasti ne yllättävät
+            Magiapolun sisältö kasvaa oppimiseni ja
+            kiinnostukseni tahtiin. Koska netti on jo pullollaan WikiPedioita, haluan tehdä tästä sivustosta vähän erilaisen.
+            Mukana on myös pelejä ja harjoituksia, ehkä vähän taikaakin. Toivottavasti onnistun yllättämään
             sinut iloisesti ja tulet toistekin.
           </p>
         </div>
@@ -28,8 +27,7 @@ function AboutPage() {
       <section>
         <h2>Kuka minä olen?</h2>
         <p>
-          Onko sillä väliä, kunhan lunttilappu on tarpeeksi hyvä? No, okei:
-          keski-ikäinen täti, jolta teknologia sujuu keskimääräistä paremmin (tai ainakin rohkeammin).
+          Olen Anne, keski-ikäinen täti, jolta teknologia sujuu keskimääräistä paremmin (tai ainakin rohkeammin).
           Noitamaista käyttäytymistä oli havaittavissa jo 90-luvulla, mutta
           ruuhkavuodet veivät hetkellisesti kaiken mennessään.  Nyt olet
           todistamassa{" "}
@@ -62,7 +60,7 @@ function AboutPage() {
         <h2>Ollaanko kavereita?</h2>
         <p>
           Lupaan tuoda kola-juomia, mystiikkaa ja paljon
-          jälkiviisautta. Löydät minut Instagramista nimellä <a href="https://www.instagram.com/spellroot/">@spellroot</a>. Saa laittaa viestiä jos löydät virheen tai haluat antaa palautetta sivustosta.
+          jälkiviisautta. Löydät minut Instagramista nimellä <a href="https://www.instagram.com/spellroot/">@spellroot</a>. Saa laittaa viestiä jos löydät virheen tai haluat antaa palautetta sivustosta. Ajatukseni on jatkaa sen kehittämistä.
         </p>
       </section>
     </article>

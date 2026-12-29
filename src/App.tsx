@@ -4,6 +4,7 @@ import DailyCardPage from "./pages/DailyCardPage";
 import HomePage from "./pages/HomePage";
 import LenormandPage from "./pages/LenormandPage";
 import LenormandPracticePage from "./pages/LenormandPracticePage";
+import OtherPage from "./pages/OtherPage";
 import PracticePage from "./pages/PracticePage";
 import TarotSpreadsPage from "./pages/TarotSpreadsPage";
 import WitchShopGamePage from "./pages/WitchShopGamePage";
@@ -46,6 +47,7 @@ function App() {
   const isLenormandPage = pathname === "/lenormand";
   const isLenormandPracticePage = pathname === "/lenormand/practice";
   const isAboutPage = pathname === "/about" || pathname === "/";
+  const isOtherPage = pathname === "/muut";
   const isWitchGamePage = pathname === "/witch-game";
   const isTarotSpreadsPage = pathname === "/tarot-spreads";
   const pageTitle = isTarotPage
@@ -58,6 +60,8 @@ function App() {
         ? "Lenormand"
         : isAboutPage
           ? "Info"
+          : isOtherPage
+            ? "Muut"
           : isWitchGamePage
             ? "Noidan puoti"
             : isTarotSpreadsPage
@@ -67,10 +71,6 @@ function App() {
   return (
     <main className="app">
       <nav className="main-nav" aria-label="Päänavigaatio">
-        <a href={sitePath("/")}>Info</a>
-        <a className="feature-nav-link" href={sitePath("/witch-game")}>
-          Noidan puoti
-        </a>
         <div className="nav-menu-group">
           <details
             ref={tarotMenuRef}
@@ -150,13 +150,15 @@ function App() {
             </div>
           </details>
         </div>
-
+        <a href={sitePath("/muut")}>Muut</a>
       </nav>
 
       <header id="learn-tarot" className="hero">
         <p className="eyebrow brand-name">Magiapolku</p>
         <p className="brand-tagline">Arvoituksesta oivallukseksi</p>
-        <h1>{pageTitle}</h1>
+        <h1 className={isAboutPage ? "visually-hidden" : undefined}>
+          {pageTitle}
+        </h1>
         {isTarotPage && (
           <p className="page-intro">
             Yksittäisten korttien avainsanat siihen hetkeen kun niitä tarvitset.
@@ -177,6 +179,8 @@ function App() {
 
       {isAboutPage ? (
         <AboutPage />
+      ) : isOtherPage ? (
+        <OtherPage />
       ) : isTarotPage ? (
         <HomePage />
       ) : isDailyCardPage ? (

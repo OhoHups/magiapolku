@@ -144,78 +144,83 @@ function WitchShopGamePage() {
   }
 
   return (
-    <section className="witch-game" aria-label="Noidan puoti -peli">
-      <div className="witch-game-topline">
-        <span>NOIDAN PIKKUPUOTI</span>
-        <span className="witch-game-level">PÄIVÄ 01 · ASIAKAS 01</span>
-      </div>
+    <>
+      <p className="witch-game-disclaimer">
+        Raakaversio kehiteillä olevasta pelistä
+      </p>
+      <section className="witch-game" aria-label="Noidan puoti -peli">
+        <div className="witch-game-topline">
+          <span>NOIDAN PIKKUPUOTI</span>
+          <span className="witch-game-level">PÄIVÄ 01 · ASIAKAS 01</span>
+        </div>
 
-      <ShopScene />
+        <ShopScene />
 
-      <div className="customer-request">
-        <span className="request-label">ASIAKKAAN PYYNTÖ</span>
-        <p>
-          “Anna minulle ainekset loitsukynttilään, joka auttaa minua
-          keskittymään opinnoissani.”
-        </p>
-      </div>
+        <div className="customer-request">
+          <span className="request-label">ASIAKKAAN PYYNTÖ</span>
+          <p>
+            “Anna minulle ainekset loitsukynttilään, joka auttaa minua
+            keskittymään opinnoissani.”
+          </p>
+        </div>
 
-      <div className="witch-game-instructions">
-        <h2>Mitä laitat mukaan?</h2>
-        <p>Valitse ainekset ja tarjoile asiakkaalle.</p>
-      </div>
+        <div className="witch-game-instructions">
+          <h2>Mitä laitat mukaan?</h2>
+          <p>Valitse ainekset ja tarjoile asiakkaalle.</p>
+        </div>
 
-      <div className="ingredient-shelf" aria-label="Valitse loitsun ainekset">
-        {ingredients.map((ingredient) => {
-          const isSelected = selectedIngredients.includes(ingredient.id);
+        <div className="ingredient-shelf" aria-label="Valitse loitsun ainekset">
+          {ingredients.map((ingredient) => {
+            const isSelected = selectedIngredients.includes(ingredient.id);
 
-          return (
+            return (
+              <button
+                className={`ingredient-option ${
+                  isSelected ? "is-selected" : ""
+                }`}
+                key={ingredient.id}
+                type="button"
+                onClick={() => toggleIngredient(ingredient.id)}
+                aria-pressed={isSelected}
+                disabled={status !== "choosing"}
+              >
+                <span className="ingredient-icon">
+                  <IngredientIcon ingredient={ingredient} />
+                </span>
+                <span>{ingredient.name}</span>
+                <span className="ingredient-check" aria-hidden="true">
+                  {isSelected ? "✓" : "+"}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="witch-game-footer" aria-live="polite">
+          <p className={`witch-game-feedback ${status}`}>
+            {status === "success"
+              ? "Loitsu onnistui! Asiakas saa rauhallisen mielen opintoihinsa."
+              : status === "incorrect"
+                ? "Hups, tämä loitsu ei aivan osunut kohdalleen. Kokeile toista yhdistelmää!"
+                : `${selectedIngredients.length} / 2 ainesta valittu`}
+          </p>
+          {status === "choosing" ? (
             <button
-              className={`ingredient-option ${
-                isSelected ? "is-selected" : ""
-              }`}
-              key={ingredient.id}
+              className="pixel-button"
               type="button"
-              onClick={() => toggleIngredient(ingredient.id)}
-              aria-pressed={isSelected}
-              disabled={status !== "choosing"}
+              onClick={serveCustomer}
+              disabled={selectedIngredients.length === 0}
             >
-              <span className="ingredient-icon">
-                <IngredientIcon ingredient={ingredient} />
-              </span>
-              <span>{ingredient.name}</span>
-              <span className="ingredient-check" aria-hidden="true">
-                {isSelected ? "✓" : "+"}
-              </span>
+              TARJOILE
             </button>
-          );
-        })}
-      </div>
-
-      <div className="witch-game-footer" aria-live="polite">
-        <p className={`witch-game-feedback ${status}`}>
-          {status === "success"
-            ? "Loitsu onnistui! Asiakas saa rauhallisen mielen opintoihinsa."
-            : status === "incorrect"
-              ? "Hups, tämä loitsu ei aivan osunut kohdalleen. Kokeile toista yhdistelmää!"
-              : `${selectedIngredients.length} / 2 ainesta valittu`}
-        </p>
-        {status === "choosing" ? (
-          <button
-            className="pixel-button"
-            type="button"
-            onClick={serveCustomer}
-            disabled={selectedIngredients.length === 0}
-          >
-            TARJOILE
-          </button>
-        ) : (
-          <button className="pixel-button" type="button" onClick={resetGame}>
-            {status === "success" ? "UUSI ASIAKAS" : "YRITÄ UUDELLEEN"}
-          </button>
-        )}
-      </div>
-    </section>
+          ) : (
+            <button className="pixel-button" type="button" onClick={resetGame}>
+              {status === "success" ? "UUSI ASIAKAS" : "YRITÄ UUDELLEEN"}
+            </button>
+          )}
+        </div>
+      </section>
+    </>
   );
 }
 
