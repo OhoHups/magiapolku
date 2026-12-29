@@ -28,7 +28,7 @@ function AboutPage() {
       <section>
         <h2>Kuka minä olen?</h2>
         <p>
-          Olen Anne, keski-ikäinen täti, jolta teknologia sujuu keskimääräistä paremmin (tai ainakin rohkeammin).
+          Olen Anne, keski-ikäinen häärääjä, jolta teknologia sujuu keskimääräistä paremmin (tai ainakin rohkeammin).
           Noitamaista käyttäytymistä oli havaittavissa jo 90-luvulla, mutta
           ruuhkavuodet veivät hetkellisesti kaiken mennessään.  Nyt olet
           todistamassa{" "}
