@@ -170,10 +170,9 @@ function App() {
         )}
         {isLenormandPage && (
           <p className="page-intro">
-            Yksittäisten korttien merkitykset lähtölaukaukseksi. Lenormand elää
-            yhdistelmistä, ketjuista ja intuitiosta, mutta jostain on
-            aloitettava. Muista myös tarkistaa ettei Kettu olekin Koira huonolla
-            valaistuksella. Krhm.
+            Lenormand elää yhdistelmistä, ketjuista ja intuitiosta, mutta
+            jostain on aloitettava. Muista myös tarkistaa ettei Kettu olekin
+            Koira huonolla valaistuksella. Krhm.
           </p>
         )}
         {isWitchGamePage && (
