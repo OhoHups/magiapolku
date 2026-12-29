@@ -42,7 +42,7 @@ function LenormandPracticePage() {
   }
 
   return (
-    <section className="game-section">
+    <section className="game-section lenormand-practice">
       <p className="eyebrow">Opi Lenormand-korttien merkityksiä</p>
       <h2>Tunnista kortti</h2>
       <p className="game-instructions">

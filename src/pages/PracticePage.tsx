@@ -47,7 +47,7 @@ function PracticePage() {
     gameRound.selectedCard?.name === gameRound.correctCard.name;
 
   return (
-    <section className="game-section">
+    <section className="game-section tarot-practice">
       <p className="eyebrow">Opi tarot-korttien merkityksiä</p>
       <h2>Tunnista kortti</h2>
       <p className="game-instructions">

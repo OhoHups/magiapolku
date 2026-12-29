@@ -1988,6 +1988,13 @@ summary {
     max-width: 280px;
   }
 
+  .tarot-practice .game-card-grid,
+  .lenormand-practice .game-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 100%;
+    gap: 8px;
+  }
+
   .daily-card-page {
     padding: 24px 16px;
   }
