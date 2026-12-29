@@ -52,7 +52,7 @@ function OtherPage() {
         
           <p className="about-lead">
         
-            <i>Harkiten rakennettu tyhjyys. Omituista.</i>
+            <i>Harkiten rakennettu tyhjyys. Omituista. Eikö täällä todella ole mitään?</i>
           </p>
         </header>
 
