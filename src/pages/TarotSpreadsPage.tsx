@@ -20,7 +20,7 @@ type TarotSpread = {
   introduction: string;
   guidance: string;
   positions: SpreadPosition[];
-  layout: "single" | "three" | "celtic";
+  layout: "single" | "three" | "celtic" | "planetary";
   image?: SpreadImage;
 };
 
@@ -163,7 +163,34 @@ const spreads: TarotSpread[] = [
       },
     ],
   },
+  {
+    id: "planetary-table",
+    title: "Planetaarinen pöytä",
+    cardCount: 7,
+    introduction:
+      "Seitsemän kortin pöytä tarkastelee kysymystä elämän eri osa-alueiden ja planeettojen symboliikan kautta.",
+    guidance:
+      "Aseta seitsemän korttia ympyrään kuvan numeroiden mukaisesti. Tarkastele jokaista korttia sille nimetyn planeetan ja elämänalueen kautta.",
+    image: {
+      src: "/img/planetary%20table.png",
+      alt: "Seitsemän kortin planeettapöytä, jossa kortit on aseteltu ympyrään",
+    },
+    layout: "planetary",
+    positions: [
+      { number: 1, title: "Kuu", meaning: "Koti ja ympäristö." },
+      { number: 2, title: "Merkurius", meaning: "Työ ja ura." },
+      { number: 3, title: "Venus", meaning: "Ihmissuhteet ja rakkaus." },
+      { number: 4, title: "Aurinko", meaning: "Menestys ja saavutukset." },
+      { number: 5, title: "Mars", meaning: "Haasteet ja taistelut." },
+      { number: 6, title: "Jupiter", meaning: "Kasvu ja onnistuminen." },
+      { number: 7, title: "Saturnus", meaning: "Rajoitukset ja vaikeudet." },
+    ],
+  },
 ];
+
+const spreadsByCardCount = [...spreads].sort(
+  (first, second) => first.cardCount - second.cardCount,
+);
 
 function SpreadLayout({ spread }: { spread: TarotSpread }) {
   return (
@@ -221,7 +248,18 @@ function TarotSpreadsPage() {
         </p>
       </header>
 
-      {spreads.map((spread) => (
+      <nav className="spread-quick-links" aria-label="Tarotpöytien pikalinkit">
+        <span className="eyebrow">Siirry pöytään</span>
+        <ul>
+          {spreadsByCardCount.map((spread) => (
+            <li key={spread.id}>
+              <a href={`#${spread.id}`}>{spread.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      {spreadsByCardCount.map((spread) => (
         <section className="spread-guide" id={spread.id} key={spread.id}>
           <div className="spread-guide-heading">
             <div>

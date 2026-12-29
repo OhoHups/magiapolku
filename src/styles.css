@@ -155,6 +155,48 @@ body {
   margin: 0 0 8px;
 }
 
+.spread-quick-links {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin: 28px 0;
+  padding: 16px;
+  border: 1px solid #765889;
+  border-radius: 12px;
+  background: #100d1c;
+}
+
+.spread-quick-links .eyebrow {
+  margin: 0;
+}
+
+.spread-quick-links ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spread-quick-links a {
+  display: block;
+  padding: 8px 12px;
+  border: 1px solid #765889;
+  border-radius: 999px;
+  background: #20152d;
+  color: #f7e8c8;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.spread-quick-links a:hover {
+  border-color: #d7a85e;
+  background: #39254f;
+  text-decoration: none;
+}
+
 .spread-description {
   margin: 0;
   color: #d8cadd;
