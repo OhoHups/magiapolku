@@ -35,5 +35,12 @@ $env:VITE_BASE_PATH = "/repository-name/"
 npm run build
 ```
 
-For local development and root-domain hosting, the default path is `/`. GitHub
-repository setup and automatic deployment have not been configured.
+For local development and root-domain hosting, the default path is `/`.
+
+## Deploy to GitHub Pages
+
+The workflow in `.github/workflows/deploy.yml` builds the site and deploys it
+when changes are pushed to `main`. In the repository's **Settings → Pages**,
+set **Source** to **GitHub Actions** to enable publishing.
+
+The published site is available at <https://ohohups.github.io/magiapolku/>.
