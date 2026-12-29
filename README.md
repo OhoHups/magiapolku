@@ -40,7 +40,9 @@ For local development and root-domain hosting, the default path is `/`.
 ## Deploy to GitHub Pages
 
 The workflow in `.github/workflows/deploy.yml` builds the site and deploys it
-when changes are pushed to `main`. In the repository's **Settings → Pages**,
-set **Source** to **GitHub Actions** to enable publishing.
+when changes are pushed to `main`. The deployment includes `public/CNAME` for
+the custom domain `magiapolku.net`. In the repository's **Settings → Pages**,
+set **Source** to **GitHub Actions** and **Custom domain** to `magiapolku.net`.
 
-The published site is available at <https://ohohups.github.io/magiapolku/>.
+Configure the domain's DNS records with the domain provider, then enable
+**Enforce HTTPS** in the Pages settings once GitHub verifies the domain.
