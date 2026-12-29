@@ -1,0 +1,201 @@
+import { useEffect, useRef, useState } from "react";
+import AboutPage from "./pages/AboutPage";
+import DailyCardPage from "./pages/DailyCardPage";
+import HomePage from "./pages/HomePage";
+import LenormandPage from "./pages/LenormandPage";
+import LenormandPracticePage from "./pages/LenormandPracticePage";
+import PracticePage from "./pages/PracticePage";
+import TarotSpreadsPage from "./pages/TarotSpreadsPage";
+import WitchShopGamePage from "./pages/WitchShopGamePage";
+import { sitePath, sitePathname } from "./utils/sitePaths";
+import "./styles.css";
+
+function App() {
+  const [tarotMenuOpen, setTarotMenuOpen] = useState(false);
+  const [lenormandMenuOpen, setLenormandMenuOpen] = useState(false);
+  const tarotMenuRef = useRef<HTMLDetailsElement>(null);
+  const lenormandMenuRef = useRef<HTMLDetailsElement>(null);
+  const pathname = sitePathname(window.location.pathname);
+
+  useEffect(() => {
+    function handleOutsideClick(event: MouseEvent) {
+      if (
+        !tarotMenuRef.current?.contains(event.target as Node) &&
+        !lenormandMenuRef.current?.contains(event.target as Node)
+      ) {
+        setTarotMenuOpen(false);
+        setLenormandMenuOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+    };
+  }, []);
+
+  function closeTarotMenu() {
+    setTarotMenuOpen(false);
+    setLenormandMenuOpen(false);
+  }
+
+  const isTarotPage = pathname === "/tarot";
+  const isDailyCardPage = pathname === "/daily-card";
+  const isPracticePage = pathname === "/practice";
+  const isLenormandPage = pathname === "/lenormand";
+  const isLenormandPracticePage = pathname === "/lenormand/practice";
+  const isAboutPage = pathname === "/about" || pathname === "/";
+  const isWitchGamePage = pathname === "/witch-game";
+  const isTarotSpreadsPage = pathname === "/tarot-spreads";
+  const pageTitle = isTarotPage
+    ? "Tarot"
+    : isDailyCardPage
+    ? "Päivän kortti"
+    : isPracticePage
+      ? "Harjoittele tarotia"
+      : isLenormandPage || isLenormandPracticePage
+        ? "Lenormand"
+        : isAboutPage
+          ? "Info"
+          : isWitchGamePage
+            ? "Noidan puoti"
+            : isTarotSpreadsPage
+              ? "Tarotpöydät"
+        : "Tarot";
+
+  return (
+    <main className="app">
+      <nav className="main-nav" aria-label="Päänavigaatio">
+        <a href={sitePath("/")}>Info</a>
+        <a className="feature-nav-link" href={sitePath("/witch-game")}>
+          Noidan puoti
+        </a>
+        <div className="nav-menu-group">
+          <details
+            ref={tarotMenuRef}
+            className="nav-dropdown"
+            open={tarotMenuOpen}
+          >
+            <summary
+              aria-label="Tarot-alavalikko"
+              onClick={(event) => {
+                event.preventDefault();
+                setLenormandMenuOpen(false);
+                setTarotMenuOpen((isOpen) => !isOpen);
+              }}
+            >
+              Tarot
+            </summary>
+
+            <div className="dropdown-menu">
+              <a href={sitePath("/tarot")} onClick={closeTarotMenu}>
+                Kaikki kortit
+              </a>
+              <a href={sitePath("/tarot#suuri-arkana")} onClick={closeTarotMenu}>
+                Suuri Arkana
+              </a>
+              <a href={sitePath("/tarot#miekat")} onClick={closeTarotMenu}>
+                Miekat
+              </a>
+              <a href={sitePath("/tarot#sauvat")} onClick={closeTarotMenu}>
+                Sauvat
+              </a>
+              <a href={sitePath("/tarot#maljat")} onClick={closeTarotMenu}>
+                Maljat
+              </a>
+              <a href={sitePath("/tarot#pentaakkelit")} onClick={closeTarotMenu}>
+                Pentaakkelit
+              </a>
+              <a href={sitePath("/tarot-spreads")} onClick={closeTarotMenu}>
+                Tarotpöydät
+              </a>
+              <a className="feature-nav-link" href={sitePath("/daily-card")} onClick={closeTarotMenu}>
+                Päivän kortti
+              </a>
+              <a className="feature-nav-link" href={sitePath("/practice")} onClick={closeTarotMenu}>
+                Harjoittele
+              </a>
+            </div>
+          </details>
+        </div>
+
+        <div className="nav-menu-group">
+          <details
+            ref={lenormandMenuRef}
+            className="nav-dropdown"
+            open={lenormandMenuOpen}
+          >
+            <summary
+              aria-label="Lenormand-alavalikko"
+              onClick={(event) => {
+                event.preventDefault();
+                setTarotMenuOpen(false);
+                setLenormandMenuOpen((isOpen) => !isOpen);
+              }}
+            >
+              Lenormand
+            </summary>
+            <div className="dropdown-menu">
+              <a href={sitePath("/lenormand")} onClick={closeTarotMenu}>
+                Kortit
+              </a>
+              <a
+                className="feature-nav-link"
+                href={sitePath("/lenormand/practice")}
+                onClick={closeTarotMenu}
+              >
+                Harjoittele
+              </a>
+            </div>
+          </details>
+        </div>
+
+      </nav>
+
+      <header id="learn-tarot" className="hero">
+        <p className="eyebrow brand-name">Magiapolku</p>
+        <p className="brand-tagline">Arvoituksesta oivallukseksi</p>
+        <h1>{pageTitle}</h1>
+        {isTarotPage && (
+          <p className="page-intro">
+            Yksittäisten korttien avainsanat siihen hetkeen kun niitä tarvitset.
+            Varsinaisessa luennassa kokonaisuus, naapurikortit, kysymys ja oma
+            intuitio ratkaisevat, mitä pakka oikeasti sanoo. Mutta myönnä pois
+            vaan. Kun pää lyö tyhjää, hyväkin okkultisti tarvitsee lunttilapun.
+          </p>
+        )}
+        {isLenormandPage && (
+          <p className="page-intro">
+            Yksittäisten korttien merkitykset lähtölaukaukseksi. Lenormand elää
+            yhdistelmistä, ketjuista ja intuitiosta, mutta jostain on
+            aloitettava. Muista myös tarkistaa ettei Kettu olekin Koira huonolla
+            valaistuksella. Krhm.
+          </p>
+        )}
+      </header>
+
+      {isAboutPage ? (
+        <AboutPage />
+      ) : isTarotPage ? (
+        <HomePage />
+      ) : isDailyCardPage ? (
+        <DailyCardPage />
+      ) : isPracticePage ? (
+        <PracticePage />
+      ) : isLenormandPage ? (
+        <LenormandPage />
+      ) : isLenormandPracticePage ? (
+        <LenormandPracticePage />
+      ) : isWitchGamePage ? (
+        <WitchShopGamePage />
+      ) : isTarotSpreadsPage ? (
+        <TarotSpreadsPage />
+      ) : (
+        <HomePage />
+      )}
+    </main>
+  );
+}
+
+export default App;
