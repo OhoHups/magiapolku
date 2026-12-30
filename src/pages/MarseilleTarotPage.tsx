@@ -3,18 +3,6 @@ import { sitePath } from "../utils/sitePaths";
 function MarseilleTarotPage() {
   return (
     <article className="about-page marseille-tarot-page">
-      <header className="about-intro-copy">
-        <p className="about-lead">
-          Marseille-tarot on yksi vanhimmista perinteisistä tarot-pakoista,
-          mutta nykyään "perinteisellä" tarotilla tarkoitetaan
-          useimmiten 1900-luvun alussa julkaistua Rider-Waite-Smith (RWS)
-          -pakkaa, josta myös tällä sivustolla eniten puhutaan. <br /><br />Suurin ero
-          Marseille-tarotin ja tarotin välillä on siinä, miten pienen arkanan
-          (numerokorttien) kuvitus on toteutettu ja miten se vaikuttaa korttien
-          tulkintaan. Suuren arkanan (hahmokorttien) kuvitus on hyvin samankaltainen molemmissa pakoissa.
-        </p>
-      </header>
-
       <section>
         <h2>Pienen arkanan peruskaava: numero + maa</h2>
         <p>
