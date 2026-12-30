@@ -144,6 +144,10 @@ body {
   border-top: 1px solid #765889;
 }
 
+.marseille-tarot-page section:first-child {
+  border-top: 0;
+}
+
 .about-page h2 {
   margin: 0 0 12px;
   color: #d7a85e;
