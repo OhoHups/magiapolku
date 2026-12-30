@@ -9,15 +9,6 @@ const projectDirectory = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outputDirectory = resolve(projectDirectory, "dist");
 const indexPath = resolve(outputDirectory, "index.html");
 const shell = await readFile(indexPath, "utf8");
-const routes = [
-  "/",
-  "/tarot",
-  "/marseille-tarot",
-  "/daily-card",
-  "/tarot-spreads",
-  "/lenormand",
-  "/muut",
-];
 const defaultMetadata = {
   title: "Magiapolku – Tarot ja Lenormand",
   description:
@@ -67,6 +58,7 @@ const vite = await createServer({
 try {
   const { default: App, pageMetadata } =
     await vite.ssrLoadModule("/src/App.tsx");
+  const routes = ["/", ...Object.keys(pageMetadata)];
 
   for (const route of routes) {
     const appMarkup = renderToString(

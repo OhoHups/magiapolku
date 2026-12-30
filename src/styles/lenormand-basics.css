@@ -1,0 +1,55 @@
+.lenormand-basics-page li {
+  color: #d8cadd;
+  line-height: 1.75;
+}
+
+.lenormand-basics-page li + li {
+  margin-top: 0.5em;
+}
+
+.lenormand-basics-page section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.lenormand-two-card-example,
+.lenormand-three-card-example {
+  max-width: 420px;
+  margin: 24px auto 0;
+}
+
+.lenormand-two-card-pair,
+.lenormand-three-card-pair {
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  gap: 12px;
+}
+
+.lenormand-two-card-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.lenormand-three-card-pair {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lenormand-two-card-pair img,
+.lenormand-three-card-pair img {
+  display: block;
+  width: min(100%, 150px);
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px #0006;
+}
+
+.lenormand-two-card-pair p,
+.lenormand-three-card-pair p {
+  margin: 8px 0 0;
+  color: #d8cadd;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  text-align: center;
+}

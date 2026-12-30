@@ -94,7 +94,7 @@ function MarseilleTarotPage() {
             <strong>Katseen suunta:</strong> Mihin suuntaan hahmot katsovat?
             Katsovatko he menneisyyteen (vasemmalle), tulevaisuuteen (oikealle)
             vai suoraan sinuun? Jos kaksi hahmoa katselee toisiaan, heidän
-            välillään on yhteys tai vuoropuhelu. Jos he kääntävät selkänsäBu
+            välillään on yhteys tai vuoropuhelu. Jos he kääntävät selkänsä
             toisilleen, kyse on etääntymisestä.
           </li>
           <li>

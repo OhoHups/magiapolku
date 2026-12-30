@@ -21,8 +21,8 @@ npm run serve
 ```
 
 The production site is written to `dist/`. The build also creates `dist/404.html`
-so direct links to app routes can fall back to the single-page app on static
-hosts such as GitHub Pages.
+and prerendered HTML for the site's public routes. Direct links use those static
+pages on GitHub Pages.
 
 ## Hosting path
 

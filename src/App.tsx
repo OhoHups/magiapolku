@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import AboutPage from "./pages/AboutPage";
 import DailyCardPage from "./pages/DailyCardPage";
 import HomePage from "./pages/HomePage";
+import LenormandBasicsPage from "./pages/LenormandBasicsPage";
 import LenormandPage from "./pages/LenormandPage";
 import LenormandPracticePage from "./pages/LenormandPracticePage";
 import MarseilleTarotPage from "./pages/MarseilleTarotPage";
@@ -10,7 +11,6 @@ import PracticePage from "./pages/PracticePage";
 import TarotSpreadsPage from "./pages/TarotSpreadsPage";
 import WitchShopGamePage from "./pages/WitchShopGamePage";
 import { sitePath, sitePathname } from "./utils/sitePaths";
-import "./styles.css";
 
 export const pageMetadata: Record<
   string,
@@ -33,6 +33,27 @@ export const pageMetadata: Record<
   "/lenormand": {
     title: "Lenormand | Magiapolku",
     description: "Lenormand-korttien merkitykset ja käyttö.",
+  },
+  "/lenormand/practice": {
+    title: "Harjoittele Lenormandia | Magiapolku",
+    description: "Harjoittele Lenormand-korttien tunnistamista ja merkityksiä.",
+  },
+  "/practice": {
+    title: "Harjoittele tarotia | Magiapolku",
+    description: "Harjoittele tarot-korttien tunnistamista ja merkityksiä.",
+  },
+  "/muut": {
+    title: "Muut | Magiapolku",
+    description: "Lisää Magiapolun sivuja ja harjoituksia.",
+  },
+  "/witch-game": {
+    title: "Noidan Puoti | Magiapolku",
+    description: "Harjoittele korttitulkintaa Noidan Puoti -pelissä.",
+  },
+  "/lenormand-perusteet": {
+    title: "Lenormand perusteet | Magiapolku",
+    description:
+      "Opettele Lenormandin 36 kortin avainsanat, korttiyhdistelmät ja kolmen kortin tulkinnat.",
   },
   "/marseille-tarot": {
     title: "Marseille-Tarot | Magiapolku",
@@ -103,6 +124,7 @@ function App({ initialPath }: { initialPath?: string }) {
   const isMarseilleTarotPage = pathname === "/marseille-tarot";
   const isDailyCardPage = pathname === "/daily-card";
   const isPracticePage = pathname === "/practice";
+  const isLenormandBasicsPage = pathname === "/lenormand-perusteet";
   const isLenormandPage = pathname === "/lenormand";
   const isLenormandPracticePage = pathname === "/lenormand/practice";
   const isAboutPage = pathname === "/about" || pathname === "/";
@@ -117,6 +139,8 @@ function App({ initialPath }: { initialPath?: string }) {
     ? "Päivän kortti"
     : isPracticePage
       ? "Harjoittele tarotia"
+      : isLenormandBasicsPage
+        ? "Lenormand perusteet"
       : isLenormandPage || isLenormandPracticePage
         ? "Lenormand"
         : isAboutPage
@@ -202,6 +226,12 @@ function App({ initialPath }: { initialPath?: string }) {
               Lenormand
             </summary>
             <div className="dropdown-menu">
+                <a
+                  href={sitePath("/lenormand-perusteet")}
+                  onClick={closeTarotMenu}
+                >
+                  Lenormand perusteet
+                </a>
               <a href={sitePath("/lenormand")} onClick={closeTarotMenu}>
                 Kortit
               </a>
@@ -226,16 +256,18 @@ function App({ initialPath }: { initialPath?: string }) {
         </h1>
         {isMarseilleTarotPage && (
           <p className="page-intro">
-            Marseille-tarot on yksi vanhimmista perinteisistä tarot-pakoista,
-            mutta nykyään "perinteisellä" tarotilla tarkoitetaan useimmiten
-            1900-luvun alussa julkaistua Rider-Waite-Smith (RWS) -pakkaa, josta
-            myös tällä sivustolla eniten puhutaan.
-            <br />
-            <br />
             Suurin ero Marseille-tarotin ja tarotin välillä on siinä, miten
             pienen arkanan (numerokorttien) kuvitus on toteutettu ja miten se
             vaikuttaa korttien tulkintaan. Suuren arkanan (hahmokorttien)
             kuvitus on hyvin samankaltainen molemmissa pakoissa.
+          </p>
+        )}
+        {isLenormandBasicsPage && (
+          <p className="page-intro">
+            Siinä missä moni kutsuu tarot-kortteja itsetutkiskelun välineeksi,
+            Lenormand on nimenomaan ennustuspakka. Lenormand-korteilla on oma,
+            yksinkertainen tulkintajärjestelmänsä. Jos tarot tuntuu hankalalta
+            oppia, kokeile Lenormandia.
           </p>
         )}
         {isTarotPage && (
@@ -274,6 +306,8 @@ function App({ initialPath }: { initialPath?: string }) {
         <DailyCardPage />
       ) : isPracticePage ? (
         <PracticePage />
+      ) : isLenormandBasicsPage ? (
+        <LenormandBasicsPage />
       ) : isLenormandPage ? (
         <LenormandPage />
       ) : isLenormandPracticePage ? (

@@ -16,19 +16,19 @@ const lenormandCardData: Omit<
     name: "Ratsastaja",
     image: "/cards/lenormand/1.png",
     meaning: "Uutisia, viestejä ja nopeasti eteneviä tapahtumia.",
-    longMeaning: "Ratsastaja tuo usein mukanaan viestin, uutisen tai jonkun saapumisen. Kortti kertoo asioiden lähtevän liikkeelle ja kannustaa pysymään valppaana uusille yhteydenotoille. Tapahtumat voivat edetä nopeasti, joten arvioi saamaasi tietoa ennen kuin toimit sen perusteella.",
+    longMeaning: "Ratsastaja tuo usein mukanaan viestin, uutisen tai jonkun saapumisen. Kortti kertoo asioiden lähtevän liikkeelle ja kannustaa pysymään valppaana uusille yhteydenotoille. Tapahtumat voivat edetä nopeasti, joten arvioi saamaasi tietoa ennen kuin toimit sen perusteella. Jos kysymyksesi koski aikaa, asiat tapahtuvat parissa päivässä.",
   },
   {
     name: "Apila",
     image: "/cards/lenormand/2.png",
     meaning: "Pientä onnea, tilaisuus ja ohimenevä ilon hetki.",
-    longMeaning: "Apila viittaa pieneen mutta ilahduttavaan onnenpotkuun tai tilaisuuteen, joka voi olla tarjolla vain hetken. Se kehottaa huomaamaan arjen keveyden ja tarttumaan mahdollisuuteen, vaikka se ei muuttaisi kaikkea kerralla. Onni on tässä usein yksinkertaista ja lyhytaikaista, joten nauti siitä kun se tulee.",
+    longMeaning: "Apila viittaa pieneen mutta ilahduttavaan onnenpotkuun tai tilaisuuteen, joka voi olla tarjolla vain hetken. Se kehottaa huomaamaan arjen keveyden ja tarttumaan mahdollisuuteen, vaikka se ei muuttaisi kaikkea kerralla. Onni on tässä usein yksinkertaista ja lyhytaikaista, joten nauti siitä kun se tulee. ",
   },
   {
     name: "Laiva",
     image: "/cards/lenormand/3.png",
     meaning: "Matka, kaukaiset asiat ja uusien mahdollisuuksien etsiminen.",
-    longMeaning: "Laiva kertoo liikkeestä, etäisyyksistä ja halusta nähdä, mitä tutun ympäristön ulkopuolella on. Se voi viitata konkreettiseen matkaan, muutokseen tai pitkän aikavälin tavoitteeseen, joka vaatii kärsivällisyyttä. Pohdi, mitä kohti olet kulkemassa ja mitä olet valmis jättämään taaksesi.",
+    longMeaning: "Laiva kertoo liikkeestä, etäisyyksistä ja halusta nähdä, mitä tutun ympäristön ulkopuolella on. Se voi viitata konkreettiseen matkaan, muutokseen tai pitkän aikavälin tavoitteeseen, joka vaatii kärsivällisyyttä. Pohdi, mitä kohti olet kulkemassa ja mitä olet valmis jättämään taaksesi. Ajasta kysyttäessä Laiva tarkoittaa viikkoja tai ehkä muutamaa kuukautta.",
   },
   {
     name: "Talo",
@@ -40,7 +40,7 @@ const lenormandCardData: Omit<
     name: "Puu",
     image: "/cards/lenormand/5.png",
     meaning: "Terveyttä, kasvua, juuria ja pitkän aikavälin kehitystä.",
-    longMeaning: "Puu liittyy kasvuun, elinvoimaan ja kehitykseen, joka tapahtuu usein vähitellen. Se voi ohjata kiinnittämään huomiota hyvinvointiin, perheen juuriin tai pitkäaikaisiin vaikutuksiin. Anna tärkeille asioille aikaa vahvistua ja huolehdi perustarpeista, joiden varassa muu kasvu tapahtuu.",
+    longMeaning: "Puu liittyy kasvuun, elinvoimaan ja kehitykseen, joka tapahtuu usein vähitellen. Se voi ohjata kiinnittämään huomiota hyvinvointiin, perheen juuriin tai pitkäaikaisiin vaikutuksiin. Anna tärkeille asioille aikaa vahvistua ja huolehdi perustarpeista, joiden varassa muu kasvu tapahtuu. Ajanjakson pituutta kysyttäessä puu tarkoittaa useita kuukausia tai jopa vuosia.",
   },
   {
     name: "Pilvet",
@@ -75,14 +75,14 @@ const lenormandCardData: Omit<
   {
     name: "Ruoska",
     image: "/cards/lenormand/11.png",
-    meaning: "Kiistaa, toistuvaa jännitettä tai kurinalaista harjoittelua.",
-    longMeaning: "Ruoska liittyy toistuviin kiistoihin, kitkaan tai asiaan, joka palaa keskusteluun yhä uudelleen. Se voi kuvata myös kurinalaista harjoittelua ja vahvaa intohimoa. Tunnista, mikä ylläpitää jännitettä, ja etsi tapa käsitellä erimielisyys rakentavasti sen sijaan, että sama kuvio jatkuu.",
+    meaning: "Kiistaa, toistuvaa jännitettä tai riitelyä.",
+    longMeaning: "Ruoska liittyy toistuviin kiistoihin, kitkaan tai asiaan, joka palaa keskusteluun yhä uudelleen. Se voi kuvata myös (liiallisen) kurinalaista harjoittelua ja (vaarallisen) vahvaa intohimoa. Tunnista, mikä ylläpitää jännitettä, ja etsi tapa käsitellä erimielisyys rakentavasti sen sijaan, että sama kuvio jatkuu.",
   },
   {
     name: "Linnut",
     image: "/cards/lenormand/12.png",
-    meaning: "Keskustelua, puheluita, vilkasta ajatustenvaihtoa tai levottomuutta.",
-    longMeaning: "Linnut kuvaavat keskustelua, uutisten vaihtoa ja usein myös hermostunutta ajatusten pyörteilyä. Tärkeä puhelu tai kohtaaminen voi auttaa selvittämään tilannetta, kunhan kaikki osapuolet saavat puhua ja kuunnella. Jos mieli käy ylikierroksilla, rauhoita tahtia ennen kuin teet johtopäätöksiä.",
+    meaning: "Keskustelua, puheluita, vilkasta ajatustenvaihtoa, levottomuutta ja jopa juoruilua.",
+    longMeaning: "Linnut kuvaavat keskustelua, uutisten vaihtoa ja usein myös hermostunutta ajatusten pyörteilyä. Tärkeä puhelu tai kohtaaminen voi auttaa selvittämään tilannetta, kunhan kaikki osapuolet saavat puhua ja kuunnella. Jos mieli käy ylikierroksilla, rauhoita tahtia ennen kuin teet johtopäätöksiä. Tarkista myös, ettei jokin tärkeä asia ole jäänyt vain puheiden tasolle.",
   },
   {
     name: "Lapsi",
@@ -93,8 +93,8 @@ const lenormandCardData: Omit<
   {
     name: "Kettu",
     image: "/cards/lenormand/14.png",
-    meaning: "Oveluutta, omien etujen valvomista ja tarkkaavaisuutta työssä.",
-    longMeaning: "Kettu liittyy valppauteen, itsenäiseen harkintaan ja tilanteisiin, joissa kannattaa tarkistaa yksityiskohdat. Työssä se voi kuvata käytännöllisyyttä ja kykyä toimia fiksusti, mutta joskus myös epäluuloa tai oman edun korostumista. Käytä tervettä harkintaa ja varmista, että toimintasi on rehellistä.",
+    meaning: "Oveluutta, omien etujen valvomista ja tarkkaavaisuutta työssä; myös petosta ja pettymystä.",
+    longMeaning: "Kettu liittyy valppauteen, itsenäiseen harkintaan ja tilanteisiin, joissa kannattaa tarkistaa yksityiskohdat. Työssä se voi kuvata käytännöllisyyttä ja kykyä toimia fiksusti, mutta joskus myös epäluuloa tai oman edun korostumista. Älä ole naiivi, käytä tervettä harkintaa ja varo tilanteita, joissa joku voi yrittää hyötyä toisen kustannuksella.",
   },
   {
     name: "Karhu",
@@ -105,14 +105,14 @@ const lenormandCardData: Omit<
   {
     name: "Tähdet",
     image: "/cards/lenormand/16.png",
-    meaning: "Toivoa, inspiraatiota, selkeää suuntaa ja onnistumista.",
-    longMeaning: "Tähdet tuovat toivoa ja auttavat näkemään suunnan tilanteessa, jossa tavoitteet ovat tärkeitä. Ne liittyvät inspiraatioon, suunnitelmiin ja joskus myös verkossa tapahtuvaan yhteydenpitoon. Pidä kiinni visiostasi, mutta muuta se konkreettisiksi askeliksi, jotta toive voi vähitellen toteutua.",
+    meaning: "Toivoa, inspiraatiota, selkeää suuntaa ja onnistumista. Henkisyys ja yhteys korkeampaan korostuu.",
+    longMeaning: "Tähdet tuovat toivoa ja auttavat näkemään suunnan tilanteessa, jossa tavoitteet ovat tärkeitä. Ne liittyvät inspiraatioon, suunnitelmiin ja joskus myös yhteydenpitoon, joka nykymaailmassa on viittaus etenkin sosiaaliseen mediaan. Pidä kiinni visiostasi, mutta muuta se konkreettisiksi askeliksi, jotta toive voi vähitellen toteutua.",
   },
   {
     name: "Haikara",
     image: "/cards/lenormand/17.png",
     meaning: "Muutosta, siirtymää ja olosuhteiden paranemista.",
-    longMeaning: "Haikara kertoo muutoksesta, joka vie kohti uutta vaihetta tai parempia olosuhteita. Se voi liittyä kotiin, työhön tai elämäntapaan ja kehittyä askel kerrallaan. Ole valmis mukautumaan ja mieti, mikä vanha tapa ei enää tue kasvua, jota tavoittelet.",
+    longMeaning: "Haikara kertoo muutoksesta, joka vie kohti uutta vaihetta tai parempia olosuhteita. Se voi liittyä kotiin, työhön tai elämäntapaan ja kehittyä askel kerrallaan. Ole valmis mukautumaan ja mieti, mikä vanha tapa ei enää tue kasvua, jota tavoittelet. Ajasta kysyttäessä Haikara voi viitata yhteen pesimäkauteen, noin kahteen kuukauteen.",
   },
   {
     name: "Koira",
@@ -124,7 +124,7 @@ const lenormandCardData: Omit<
     name: "Torni",
     image: "/cards/lenormand/19.png",
     meaning: "Itsenäisyyttä, rajoja, virallisia tahoja tai etäisyyttä.",
-    longMeaning: "Torni liittyy itsenäisyyteen, järjestelmiin ja virallisiin instituutioihin. Se voi kuvata tarvetta ottaa etäisyyttä, asettaa selkeät rajat tai hoitaa asia muodollisen tahon kanssa. Pohdi, suojaako oma tilasi hyvinvointiasi vai onko etäisyys estämässä yhteyttä, jota oikeasti kaipaat.",
+    longMeaning: "Torni liittyy itsenäisyyteen, järjestelmiin ja virallisiin instituutioihin. Se voi kuvata tarvetta ottaa etäisyyttä, asettaa selkeät rajat tai hoitaa asia muodollisen tahon kanssa. Pohdi, suojaako oma tilasi hyvinvointiasi vai onko etäisyys estämässä yhteyttä, jota oikeasti kaipaat. Jos kysymyksesi koski aikaa, torni on hidas ja pysyvä.",
   },
   {
     name: "Puutarha",
@@ -196,13 +196,13 @@ const lenormandCardData: Omit<
     name: "Aurinko",
     image: "/cards/lenormand/31.png",
     meaning: "Menestystä, energiaa, iloa ja asioiden selkiytymistä.",
-    longMeaning: "Aurinko tuo näkyvyyttä, energiaa ja mahdollisuuden onnistua. Se voi auttaa epäselvää asiaa tulemaan päivänvaloon ja vahvistaa luottamusta omaan tekemiseen. Nauti edistyksestä ja käytä hyvää virettä rakentavasti, kuitenkaan olettamatta, että jokainen haaste ratkeaa ilman työtä.",
+    longMeaning: "Aurinko tuo näkyvyyttä, energiaa ja mahdollisuuden onnistua. Se voi auttaa epäselvää asiaa tulemaan päivänvaloon ja vahvistaa luottamusta omaan tekemiseen. Nauti edistyksestä ja käytä hyvää virettä rakentavasti, kuitenkaan olettamatta, että jokainen haaste ratkeaa ilman työtä. Aurinko voi olla myös suora viittaus kesään.",
   },
   {
     name: "Kuu",
     image: "/cards/lenormand/32.png",
     meaning: "Tunteita, intuitiota, luovuutta ja tunnustuksen tarvetta.",
-    longMeaning: "Kuu kuvaa tunteita, mielikuvitusta ja sitä, miten sinut tai työsi nähdään. Se voi nostaa esiin luovaa inspiraatiota tai tarvetta saada arvostusta. Kuuntele intuitiotasi, mutta pidä erillään omat toiveesi ja muiden antama palaute, jotta voit arvioida tilanteen tasapainoisesti.",
+    longMeaning: "Kuu kuvaa tunteita, mielikuvitusta ja sitä, miten sinut tai työsi nähdään. Se voi nostaa esiin luovaa inspiraatiota tai tarvetta saada arvostusta. Kuuntele intuitiotasi, mutta pidä erillään omat toiveesi ja muiden antama palaute, jotta voit arvioida tilanteen tasapainoisesti. Jos kysymyksesi koski aikaa, Kuu viittaa usein kuukauden mittaiseen ajanjaksoon.",
   },
   {
     name: "Avain",
@@ -220,7 +220,7 @@ const lenormandCardData: Omit<
     name: "Ankkuri",
     image: "/cards/lenormand/35.png",
     meaning: "Vakautta, sitkeyttä, turvallisuutta ja pitkäaikaista työtä.",
-    longMeaning: "Ankkuri kuvaa pysyvyyttä, sitoutumista ja pitkäjänteistä työtä. Se voi kertoa vahvasta asemasta tai asiasta, johon olet juurtunut, mutta joskus myös liiallisesta paikalleen jäämisestä. Arvioi, tukeeko nykyinen vakaus tavoitteitasi vai olisiko aika vapauttaa tilaa muutokselle.",
+    longMeaning: "Ankkuri kuvaa pysyvyyttä, sitoutumista ja pitkäjänteistä työtä. Se voi kertoa vahvasta asemasta tai asiasta, johon olet juurtunut, mutta joskus myös liiallisesta paikalleen jäämisestä. Arvioi, tukeeko nykyinen vakaus tavoitteitasi vai olisiko aika vapauttaa tilaa muutokselle. Jos kysymyksesi koski aikaa, ankkuri viittaa useisiin vuosiin, jopa elinikään.",
   },
   {
     name: "Risti",
