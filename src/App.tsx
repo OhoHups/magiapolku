@@ -225,7 +225,7 @@ function App({ initialPath }: { initialPath?: string }) {
           {pageTitle}
         </h1>
         {isMarseilleTarotPage && (
-          <p className="page-intro marseille-page-intro">
+          <p className="page-intro">
             Marseille-tarot on yksi vanhimmista perinteisistä tarot-pakoista,
             mutta nykyään "perinteisellä" tarotilla tarkoitetaan useimmiten
             1900-luvun alussa julkaistua Rider-Waite-Smith (RWS) -pakkaa, josta
