@@ -2105,6 +2105,163 @@ summary {
   background: #20152d;
 }
 
+.daily-card-page.has-result {
+  padding-top: 16px;
+}
+
+.daily-card-page.has-result .daily-card-result {
+  margin-top: 0;
+}
+
+.card-draw-ritual {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 24px;
+  overflow: hidden;
+  color: #f7e8c8;
+  background:
+    radial-gradient(ellipse at center, #432b62 0%, #21152f 38%, #090711 100%);
+  animation: card-ritual-arrive 350ms ease-out both;
+}
+
+.card-draw-ritual::before,
+.card-draw-ritual::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(78vw, 560px);
+  aspect-ratio: 1;
+  border: 1px solid #d7a85e66;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.card-draw-ritual::before {
+  box-shadow:
+    0 0 30px #d7a85e33,
+    inset 0 0 30px #d7a85e22;
+  animation: card-ritual-orbit 8s linear infinite;
+}
+
+.card-draw-ritual::after {
+  width: min(62vw, 440px);
+  border-style: dashed;
+  border-color: #e9c77955;
+  animation: card-ritual-orbit 18s linear infinite reverse;
+}
+
+.card-draw-ritual-aura {
+  position: relative;
+  display: grid;
+  width: 180px;
+  aspect-ratio: 0.68;
+  place-items: center;
+  border: 1px solid #f0c978aa;
+  border-radius: 12px;
+  color: #f7e8c8;
+  background: linear-gradient(145deg, #392650, #171020 75%);
+  box-shadow:
+    0 0 24px #d7a85e88,
+    0 0 90px #9a5dd388,
+    inset 0 0 28px #d7a85e22;
+  animation: card-ritual-card 1.8s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.card-draw-ritual-aura::before,
+.card-draw-ritual-aura::after {
+  position: absolute;
+  inset: -24px;
+  border: 1px solid #f0c97899;
+  border-radius: 50%;
+  content: "";
+  animation: card-ritual-pulse 1.5s ease-out infinite;
+}
+
+.card-draw-ritual-aura::after {
+  animation-delay: 750ms;
+}
+
+.card-draw-ritual-card {
+  display: grid;
+  width: 80%;
+  height: 88%;
+  place-items: center;
+  border: 1px solid #d7a85e77;
+  border-radius: 8px;
+  color: #f0c978;
+  font-size: 4rem;
+  text-shadow: 0 0 18px #f0c978;
+  background:
+    radial-gradient(circle, #f0c97818 1px, transparent 2px) 0 0 / 18px 18px,
+    #1a1225;
+}
+
+.card-draw-ritual p {
+  z-index: 1;
+  margin: 0;
+  color: #f7e8c8;
+  font-size: clamp(1.1rem, 4vw, 1.5rem);
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 16px #f0c978bb;
+  animation: card-ritual-glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes card-ritual-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes card-ritual-orbit {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes card-ritual-card {
+  0% {
+    opacity: 0;
+    transform: perspective(800px) rotateY(90deg) scale(0.5);
+  }
+  55% {
+    opacity: 1;
+    transform: perspective(800px) rotateY(-12deg) scale(1.08);
+  }
+  100% {
+    transform: perspective(800px) rotateY(0) scale(1);
+  }
+}
+
+@keyframes card-ritual-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes card-ritual-glow {
+  from {
+    opacity: 0.7;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .daily-card-result {
   display: grid;
   grid-template-columns: minmax(160px, 240px) 1fr;
@@ -2130,6 +2287,62 @@ summary {
   border-top: 1px solid #765889;
 }
 
+.three-card-reading-page {
+  max-width: 1100px;
+  margin: 48px auto;
+  padding: 32px;
+  border: 1px solid #765889;
+  border-radius: 16px;
+  background: #20152d;
+}
+
+.three-card-reading-page.has-result {
+  padding-top: 16px;
+}
+
+.three-card-reading-result {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.three-card-reading-entry {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #765889;
+  border-radius: 12px;
+  background: #281c36;
+  text-align: center;
+}
+
+.three-card-reading-position {
+  margin: 0 0 12px;
+  color: #d7a85e;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.three-card-reading-entry img {
+  display: block;
+  width: min(100%, 190px);
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+
+.three-card-reading-entry h2 {
+  margin: 16px 0 8px;
+  color: #f7e8c8;
+  font-size: 1.15rem;
+}
+
+.three-card-reading-entry p:not(.three-card-reading-position) {
+  color: #d8cadd;
+  line-height: 1.7;
+  text-align: left;
+}
+
 @media (max-width: 600px) {
   .game-section {
     padding: 24px 16px;
@@ -2149,6 +2362,43 @@ summary {
 
   .daily-card-page {
     padding: 24px 16px;
+  }
+
+  .card-draw-ritual-aura {
+    width: 140px;
+  }
+
+  .three-card-reading-page {
+    padding: 24px 16px;
+  }
+
+  .three-card-reading-page.has-result {
+    padding-top: 16px;
+  }
+
+  .three-card-reading-result {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .three-card-reading-entry {
+    display: grid;
+    grid-template-columns: minmax(70px, 100px) minmax(0, 1fr);
+    gap: 0 16px;
+    align-items: start;
+    text-align: left;
+  }
+
+  .three-card-reading-position {
+    grid-column: 1 / -1;
+  }
+
+  .three-card-reading-entry img {
+    grid-row: 2 / span 2;
+  }
+
+  .three-card-reading-entry h2 {
+    margin-top: 0;
   }
 
   .daily-card-result {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import AboutPage from "./pages/AboutPage";
 import DailyCardPage from "./pages/DailyCardPage";
 import HomePage from "./pages/HomePage";
+import ThreeCardReadingPage from "./pages/ThreeCardReadingPage";
 import LenormandBasicsPage from "./pages/LenormandBasicsPage";
 import LenormandPage from "./pages/LenormandPage";
 import LenormandPracticePage from "./pages/LenormandPracticePage";
@@ -19,28 +20,33 @@ export const pageMetadata: Record<
   "/tarot": {
     title: "Tarot-kortit | Magiapolku",
     description:
-      "Tarot-korttien merkitykset oikein- ja nurinpäin. Tutustu myös työ-, rakkaus- ja rahatulkintoihin.",
+      "Opi Tarot-korttien merkitykset, mukana myös tarot korttien käänteiset merkitykset. Tutustu myös työ-, rakkaus- ja rahatulkintoihin ja pelaa tarotkorttien harjoituspelejä.",
   },
   "/daily-card": {
     title: "Päivän tarot-kortti | Magiapolku",
     description:
-      "Nosta tarot-pakasta päivän kortti ja lue, mitä se tarkoittaa.",
+      "Ilmainen tarot ennustus. Nosta tarot-pakasta päivän kortti, mukana myös kortin merkitys.",
+  },
+  "/kolmen-kortin-nosto": {
+    title: "Kolmen kortin tarot-nosto | Magiapolku",
+    description:
+      "Ilmainen tarot-ennustus kolmella kortilla. Työ-, raha- ja rakkaustulkinta suoraan selaimessasi.",
   },
   "/tarot-spreads": {
     title: "Tarotpöydät | Magiapolku",
-    description: "Kelttiläinen risti ja muut tarotpöydät selityksineen.",
+    description: "Kelttiläinen risti ja muut tarotpöydät selityksineen sekä vinkkejä niiden käyttöön",
   },
   "/lenormand": {
     title: "Lenormand | Magiapolku",
-    description: "Lenormand-korttien merkitykset ja käyttö.",
+    description: "Opi Lenormand korttien käytön perusteet ilmaiseksi. Mukana myös Lenormand-korttien merkitykset ja käyttö.",
   },
   "/lenormand/practice": {
     title: "Harjoittele Lenormandia | Magiapolku",
-    description: "Harjoittele Lenormand-korttien tunnistamista ja merkityksiä.",
+    description: "Pelaa selaimellasi tätä peliä ja harjoittele Lenormand-korttien tunnistamista ja merkityksiä.",
   },
   "/practice": {
     title: "Harjoittele tarotia | Magiapolku",
-    description: "Harjoittele tarot-korttien tunnistamista ja merkityksiä.",
+    description: "Harjoittele tarot-korttien tunnistamista ja merkityksiä pelaalamalla peiä selaimessasi.",
   },
   "/muut": {
     title: "Muut | Magiapolku",
@@ -48,7 +54,7 @@ export const pageMetadata: Record<
   },
   "/witch-game": {
     title: "Noidan Puoti | Magiapolku",
-    description: "Harjoittele korttitulkintaa Noidan Puoti -pelissä.",
+    description: "Harjoittele loitsupullojen valmistamista Noidan Puoti -pelissä.",
   },
   "/lenormand-perusteet": {
     title: "Lenormand perusteet | Magiapolku",
@@ -58,7 +64,7 @@ export const pageMetadata: Record<
   "/marseille-tarot": {
     title: "Marseille-Tarot | Magiapolku",
     description:
-      "Marseille-tarotin perusteet. Kortteja luetaan kuin sarjakuvaa.",
+      "Opettelle Marseille-tarotin perusteet sekä miten kortit eroavat perinteisistä tarotkorteista.",
   },
 };
 
@@ -123,6 +129,7 @@ function App({ initialPath }: { initialPath?: string }) {
   const isTarotPage = pathname === "/tarot";
   const isMarseilleTarotPage = pathname === "/marseille-tarot";
   const isDailyCardPage = pathname === "/daily-card";
+  const isThreeCardReadingPage = pathname === "/kolmen-kortin-nosto";
   const isPracticePage = pathname === "/practice";
   const isLenormandBasicsPage = pathname === "/lenormand-perusteet";
   const isLenormandPage = pathname === "/lenormand";
@@ -137,6 +144,8 @@ function App({ initialPath }: { initialPath?: string }) {
       ? "Marseille-Tarot"
     : isDailyCardPage
     ? "Päivän kortti"
+    : isThreeCardReadingPage
+      ? "Kolmen kortin nosto"
     : isPracticePage
       ? "Harjoittele tarotia"
       : isLenormandBasicsPage
@@ -201,6 +210,13 @@ function App({ initialPath }: { initialPath?: string }) {
               </a>
               <a className="feature-nav-link" href={sitePath("/daily-card")} onClick={closeTarotMenu}>
                 Päivän kortti
+              </a>
+              <a
+                className="feature-nav-link"
+                href={sitePath("/kolmen-kortin-nosto")}
+                onClick={closeTarotMenu}
+              >
+                Kolmen kortin nosto
               </a>
               <a className="feature-nav-link" href={sitePath("/practice")} onClick={closeTarotMenu}>
                 Harjoittele
@@ -270,6 +286,21 @@ function App({ initialPath }: { initialPath?: string }) {
             oppia, kokeile Lenormandia.
           </p>
         )}
+        {isDailyCardPage && (
+          <p className="page-intro">
+            Nosta tarot-pakasta satunnainen kortti kertomaan, mitä päivä tuo
+            tullessaan. Jos mielessäsi on tietty kysymys, keskity siihen korttia
+            nostaessasi.
+          </p>
+        )}
+        {isThreeCardReadingPage && (
+          <p className="page-intro">
+            Keskity kysymykseen, johon haluat vastauksen. Kohtalo nostaa sinulle
+            kolme korttia ja kertoo niiden merkityksen. Korteissa näkyy
+            menneisyys, nykyhetki ja mahdollinen tulevaisuus, johon voi vielä
+            vaikuttaa.
+          </p>
+        )}
         {isTarotPage && (
           <p className="page-intro">
             Yksittäisten korttien avainsanat siihen hetkeen kun niitä tarvitset.
@@ -304,6 +335,8 @@ function App({ initialPath }: { initialPath?: string }) {
         <HomePage />
       ) : isDailyCardPage ? (
         <DailyCardPage />
+      ) : isThreeCardReadingPage ? (
+        <ThreeCardReadingPage />
       ) : isPracticePage ? (
         <PracticePage />
       ) : isLenormandBasicsPage ? (

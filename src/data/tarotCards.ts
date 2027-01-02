@@ -74,11 +74,11 @@ const tarotCardData: Omit<
     longMeaning: "Rakastavaiset korostavat yhteyttä, vastavuoroisuutta ja valintoja, jotka vastaavat omia arvoja. Kortti voi kertoa läheisestä suhteesta, mutta myös tärkeästä päätöksestä, jossa sydän ja järki on sovitettava yhteen. Avoin keskustelu ja rehellisyys auttavat rakentamaan kestävää harmoniaa."
   },
   {
-    name: "Kärry /The Chariot",
+    name: "Vaunut / The Chariot",
     image: "/cards/the_chariot.jpg",
     arcana: "major",
     meaning: "Itsehillintää, tahdonvoimaa, voittoa ja päättäväisyyttä.",
-    longMeaning: "Kärry merkitsee etenemistä, joka vaatii keskittymistä ja ristiriitaisten voimien ohjaamista samaan suuntaan. Sinulla voi olla mahdollisuus saavuttaa tavoite, kun pidät suunnan selkeänä ja toimit johdonmukaisesti. Päättäväisyys auttaa, mutta vältä ajamasta muiden tai omien tarpeidesi yli."
+    longMeaning: "Vaunut merkitsevät etenemistä, joka vaatii keskittymistä ja ristiriitaisten voimien ohjaamista samaan suuntaan. Sinulla voi olla mahdollisuus saavuttaa tavoite, kun pidät suunnan selkeänä ja toimit johdonmukaisesti. Päättäväisyys auttaa, mutta vältä ajamasta muiden tai omien tarpeidesi yli."
   },
   {
     name: "Voima / Strength",
@@ -611,8 +611,8 @@ const tarotContextMeanings: Record<
     workMeaning: "Työssä onnistuminen voi riippua tärkeästä valinnasta tai toimivasta kumppanuudesta. Valitse suunta, joka vastaa periaatteitasi, älä vain muiden odotuksia.",
     moneyMeaning: "Taloudessa päätös kannattaa tehdä yhdessä niiden kanssa, joihin se vaikuttaa. Punnitse vaihtoehtoja arvojesi ja pitkän aikavälin tavoitteidesi kautta.",
   },
-  "Kärry /The Chariot": {
-    loveMeaning: "Rakkaudessa Kärry auttaa viemään suhdetta eteenpäin, jos molemmat haluavat samaa suuntaa. Pidä tavoitteet yhteisinä äläkä yritä hallita toista.",
+  "Vaunut / The Chariot": {
+    loveMeaning: "Rakkaudessa Vaunut auttavat viemään suhdetta eteenpäin, jos molemmat haluavat samaa suuntaa. Pidä tavoitteet yhteisinä äläkä yritä hallita toista.",
     workMeaning: "Työssä määrätietoisuus auttaa voittamaan esteitä ja saavuttamaan tavoitteen. Keskity olennaiseen ja ohjaa kilpailuhenkisyys rakentavaan tekemiseen.",
     moneyMeaning: "Taloudessa suunnitelmallinen eteneminen voi parantaa tilannetta. Pidä menot hallinnassa ja vältä tekemästä kiireisiä päätöksiä voiton tavoittelussa.",
   },
@@ -1020,8 +1020,8 @@ const tarotReversedMeanings: Record<
     reversedWorkMeaning: "Työssä yhteistyö tai valinta voi tuntua arvojesi vastaiselta. Selkeytä prioriteetit ennen sopimukseen tai hankkeeseen sitoutumista.",
     reversedMoneyMeaning: "Taloudessa yhteinen päätös voi jakaa mielipiteitä tai perustua epäselviin arvoihin. Sopikaa tavoitteista ja vastuista avoimesti.",
   },
-  "Kärry /The Chariot": {
-    reversedMeaning: "Kärry nurinpäin kuvaa suunnan katoamista, yliyrittämistä tai vaikeutta hallita ristiriitaisia voimia. Hidasta ja palauta huomio tärkeimpään tavoitteeseen.",
+  "Vaunut / The Chariot": {
+    reversedMeaning: "Vaunut nurinpäin kuvaavat suunnan katoamista, yliyrittämistä tai vaikeutta hallita ristiriitaisia voimia. Hidasta ja palauta huomio tärkeimpään tavoitteeseen.",
     reversedLoveMeaning: "Rakkaudessa eri suuntiin vetävät toiveet tai kontrollointi voivat aiheuttaa kitkaa. Sopikaa yhteisestä suunnasta painostamatta toista.",
     reversedWorkMeaning: "Työssä kiire tai päämäärättömyys voi hajottaa keskittymisen. Rajaa tehtäviä ja palauta etenemiselle selkeä suunnitelma.",
     reversedMoneyMeaning: "Taloudessa impulsiiviset ratkaisut tai hallitsemattomat menot voivat viedä budjettia sivuun. Seuraa kuluja ja vältä riskien kasvattamista.",
