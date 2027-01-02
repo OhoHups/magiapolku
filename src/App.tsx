@@ -173,7 +173,7 @@ function App({ initialPath }: { initialPath?: string }) {
       : isLenormandPage || isLenormandPracticePage
         ? "Lenormand"
         : isAboutPage
-          ? "Info"
+          ? "Magiapolku"
           : isOtherPage
             ? "Muut"
           : isWitchGamePage
@@ -288,9 +288,17 @@ function App({ initialPath }: { initialPath?: string }) {
       <header id="learn-tarot" className="hero">
         <p className="eyebrow brand-name">Magiapolku</p>
         <p className="brand-tagline">Arvoituksesta oivallukseksi</p>
-        <h1 className={isAboutPage ? "visually-hidden" : undefined}>
-          {pageTitle}
-        </h1>
+        <h1>{pageTitle}</h1>
+        {isAboutPage && (
+          <p className="page-intro">
+            Magiapolku on kokoelma Tarot, Lenormand ja muuta noituuteen liittyvää
+            sisältöä. Mukana on pelillistettyjä harjoituksia, jotka tehostavat
+            oppimista sekä tietysti mahdollisuus nostaa päivän kortti tai vaikka
+            kolme. Magiapolun sisältö kasvaa oppimiseni ja kiinnostukseni
+            tahtiin. Toivottavasti onnistun yllättämään sinut iloisesti ja tulet
+            toistekin.
+          </p>
+        )}
         {isMarseilleTarotPage && (
           <p className="page-intro">
             Suurin ero Marseille-tarotin ja tarotin välillä on siinä, miten
