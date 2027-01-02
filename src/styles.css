@@ -179,7 +179,7 @@ body {
 
 .about-intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(180px, 250px);
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   align-items: center;
 }
@@ -196,7 +196,8 @@ body {
 }
 
 .about-witch-portrait {
-  margin: 0;
+  width: min(100%, 250px);
+  margin: 32px auto 0;
   padding: 8px;
   border: 1px solid #d7a85e;
   border-radius: 12px;

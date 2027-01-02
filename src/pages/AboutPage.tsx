@@ -16,12 +16,6 @@ function AboutPage() {
             sinut iloisesti ja tulet toistekin.
           </p>
         </div>
-        <figure className="about-witch-portrait">
-          <img
-            src={sitePath("/img/magiapolku_noita.png")}
-            alt="Magiapolun höpsö noita istuu taikakirjojen ja kasvien keskellä. Sylissä on läppäri ja kädessä kolapullo."
-          />
-        </figure>
       </header>
 
       <section>
@@ -63,6 +57,13 @@ function AboutPage() {
           jälkiviisautta. Löydät minut Instagramista nimellä <a href="https://www.instagram.com/spellroot/">@spellroot</a>. Laita viestiä jos löydät virheen tai haluat antaa palautetta sivustosta. Ajatukseni on jatkaa sen kehittämistä.
         </p>
       </section>
+
+      <figure className="about-witch-portrait">
+        <img
+          src={sitePath("/img/magiapolku_noita.png")}
+          alt="Magiapolun höpsö noita istuu taikakirjojen ja kasvien keskellä. Sylissä on läppäri ja kädessä kolapullo."
+        />
+      </figure>
     </article>
   );
 }
