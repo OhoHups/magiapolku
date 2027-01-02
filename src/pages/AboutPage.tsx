@@ -10,10 +10,9 @@ function AboutPage() {
         <div className="about-intro-copy">
           <h2>Magiapolku</h2>
           <p className="about-lead">
+            Magiapolku on kokoelma Tarot, Lenormand ja muuta noituuteen liittyvää sisältöä. Mukana on pelillistettyjä harjoituksia, jotka tehostavat oppimista sekä tietysti mahdollisuus nostaa päivän kortti tai vaikka kolme.
             Magiapolun sisältö kasvaa oppimiseni ja
-            kiinnostukseni tahtiin. Olen välillä laiska lukemaan, joten
-            sivustolla on tiedon lisäksi pelillistettyjä harjoituksia ja ehkä
-            vähän (digitaalista?) taikaakin. Toivottavasti onnistun yllättämään
+            kiinnostukseni tahtiin.  Toivottavasti onnistun yllättämään
             sinut iloisesti ja tulet toistekin.
           </p>
         </div>
