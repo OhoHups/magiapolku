@@ -20,7 +20,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "tekoaly-luovuus-ja-noituus",
     title: "Tekoäly, luovuus ja noituus",
-    publishedAt: "2026-12-29",
+    publishedAt: "2016-12-29",
     excerpt:
       "Tekoälyn käyttö sisällöissä herättää kysymyksiä luovuudesta, ihmisen kokemuksesta ja siitä, mistä haluamme maksaa.",
     sections: [
