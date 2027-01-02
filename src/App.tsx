@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import AboutPage from "./pages/AboutPage";
+import BlogPage from "./pages/BlogPage";
 import DailyCardPage from "./pages/DailyCardPage";
 import HomePage from "./pages/HomePage";
 import ThreeCardReadingPage from "./pages/ThreeCardReadingPage";
@@ -11,12 +12,29 @@ import OtherPage from "./pages/OtherPage";
 import PracticePage from "./pages/PracticePage";
 import TarotSpreadsPage from "./pages/TarotSpreadsPage";
 import WitchShopGamePage from "./pages/WitchShopGamePage";
+import { blogPosts } from "./data/blogPosts";
 import { sitePath, sitePathname } from "./utils/sitePaths";
+
+const blogPostMetadata = Object.fromEntries(
+  blogPosts.map((post) => [
+    `/blog/${post.slug}`,
+    {
+      title: `${post.title} | Magiapolku`,
+      description: post.excerpt,
+    },
+  ]),
+);
 
 export const pageMetadata: Record<
   string,
   { title: string; description: string }
 > = {
+  "/blog": {
+    title: "Blogi | Magiapolku",
+    description:
+      "Kirjoituksia tarotista, Lenormandista ja korttien tulkinnasta.",
+  },
+  ...blogPostMetadata,
   "/tarot": {
     title: "Tarot-kortit | Magiapolku",
     description:
@@ -127,6 +145,8 @@ function App({ initialPath }: { initialPath?: string }) {
   }
 
   const isTarotPage = pathname === "/tarot";
+  const isBlogPage = pathname === "/blog" || pathname.startsWith("/blog/");
+  const blogPost = blogPosts.find((post) => pathname === `/blog/${post.slug}`);
   const isMarseilleTarotPage = pathname === "/marseille-tarot";
   const isDailyCardPage = pathname === "/daily-card";
   const isThreeCardReadingPage = pathname === "/kolmen-kortin-nosto";
@@ -138,7 +158,7 @@ function App({ initialPath }: { initialPath?: string }) {
   const isOtherPage = pathname === "/muut";
   const isWitchGamePage = pathname === "/witch-game";
   const isTarotSpreadsPage = pathname === "/tarot-spreads";
-  const pageTitle = isTarotPage
+  const pageTitle = blogPost?.title ?? (isBlogPage ? "Blogi" : isTarotPage
     ? "Tarot"
     : isMarseilleTarotPage
       ? "Marseille-Tarot"
@@ -160,12 +180,13 @@ function App({ initialPath }: { initialPath?: string }) {
             ? "Noidan Puoti"
             : isTarotSpreadsPage
               ? "Tarotpöydät"
-        : "Tarot";
+        : "Tarot");
 
   return (
     <main className="app">
       <nav className="main-nav" aria-label="Päänavigaatio">
         <a href={sitePath("/")}>Info</a>
+        <a href={sitePath("/blog")}>Blogi</a>
         <div className="nav-menu-group">
           <details
             ref={tarotMenuRef}
@@ -325,7 +346,9 @@ function App({ initialPath }: { initialPath?: string }) {
         )}
       </header>
 
-      {isAboutPage ? (
+      {isBlogPage ? (
+        <BlogPage post={blogPost} />
+      ) : isAboutPage ? (
         <AboutPage />
       ) : isOtherPage ? (
         <OtherPage />

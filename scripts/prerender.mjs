@@ -81,6 +81,26 @@ try {
     await writeFile(resolve(routeDirectory, "index.html"), html);
   }
 
+  const sitemapPath = resolve(outputDirectory, "sitemap.xml");
+  const sitemap = await readFile(sitemapPath, "utf8");
+  const existingSitemapUrls = new Set(
+    [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]),
+  );
+  const newBlogUrls = routes
+    .filter((route) => route.startsWith("/blog/"))
+    .map((route) => new URL(`${route}/`, "https://magiapolku.net").href)
+    .filter((url) => !existingSitemapUrls.has(url));
+
+  if (newBlogUrls.length > 0) {
+    const sitemapEntries = newBlogUrls
+      .map((url) => `  <url>\n    <loc>${url}</loc>\n  </url>`)
+      .join("\n");
+    await writeFile(
+      sitemapPath,
+      sitemap.replace("</urlset>", `${sitemapEntries}\n</urlset>`),
+    );
+  }
+
   await writeFile(resolve(outputDirectory, "404.html"), shell);
 } finally {
   await vite.close();
