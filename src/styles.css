@@ -1692,18 +1692,26 @@ summary {
 
   .main-nav {
     top: 6px;
-    gap: 4px 12px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0 4px;
     margin-bottom: 28px;
-    padding: 8px 10px 12px;
+    padding: 8px;
   }
 
-  .main-nav a,
-  .nav-dropdown summary {
+  .main-nav > a,
+  .main-nav > .nav-menu-group .nav-dropdown > summary {
     display: inline-flex;
     min-height: 44px;
     align-items: center;
-    padding: 8px 4px;
-    font-size: 0.9rem;
+    padding: 8px 2px;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  .nav-dropdown summary::after {
+    margin-left: 3px;
   }
 
   .dropdown-menu {
